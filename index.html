@@ -107,6 +107,15 @@
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-amber-400"></i>
                 </button>
+
+                <button onclick="appState.showView('seventh-play-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-purple-300 transition-all text-left w-full group">
+                    <div class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-purple-100 transition-colors"><i class="fa-solid fa-layer-group text-purple-600 text-lg"></i></div>
+                    <div class="ml-4 flex-1">
+                        <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-purple-700 transition-colors">6. 7화음 연주 실습</h3>
+                        <p class="text-xs text-gray-500">12가지 7화음을 메트로놈에 맞춰 연주</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-purple-400"></i>
+                </button>
             </div>
         </div>
 
@@ -163,6 +172,24 @@
             <p class="text-gray-500 mb-8 text-sm break-keep">오선지 없이 3화음 소리만 듣고<br>근음(Root)과 성질(Quality)을 맞추세요.</p>
             <button onclick="gameLogic.startTriadListenGame()" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl shadow-md mb-3 transition-colors">퀴즈 시작</button>
             <button onclick="dbLogic.openLeaderboard('triad-listen')" class="w-full py-3 bg-white hover:bg-gray-50 text-amber-600 border border-amber-200 font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-solid fa-trophy mr-1"></i> 청음 랭킹 보기</button>
+        </div>
+
+        <div id="seventh-play-start-view" class="view-section flex-1 flex flex-col justify-center items-center text-center">
+            <button onclick="appState.showView('menu-view')" class="absolute top-6 left-6 text-gray-400 hover:text-gray-700"><i class="fa-solid fa-arrow-left text-xl"></i></button>
+            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mb-6 text-purple-600 text-3xl shadow-inner"><i class="fa-solid fa-layer-group"></i></div>
+            <h2 class="text-xl font-bold mb-2">7화음 연주 실습</h2>
+            <p class="text-gray-500 mb-4 text-sm break-keep">메트로놈 박자(80BPM)에 맞춰<br>1마디(4박)에 하나씩 화면의 7화음을 연주하세요.<br><span class="text-xs text-purple-600 font-semibold">* 12가지 7화음 · MIDI 건반 또는 PC 키보드(A~K) 지원</span></p>
+            
+            <div id="midi-status-container-seventh" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 mb-6 flex items-center justify-between">
+                <div class="flex items-center">
+                    <div id="midi-status-indicator-seventh" class="w-3 h-3 rounded-full bg-gray-300 mr-2 transition-colors"></div>
+                    <span id="midi-status-text-seventh" class="text-sm font-medium text-gray-600 text-left">MIDI 연결 대기중...</span>
+                </div>
+                <button onclick="window.requestMidiAgain()" class="text-xs bg-white border border-gray-300 text-gray-600 px-2 py-1 flex-shrink-0 rounded hover:bg-gray-100 transition-colors shadow-sm"><i class="fa-solid fa-rotate-right mr-1"></i>확인</button>
+            </div>
+
+            <button onclick="gameLogic.startSeventhPlayGame()" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl shadow-md mb-3 transition-colors">연주 시작</button>
+            <button onclick="dbLogic.openLeaderboard('seventh-play')" class="w-full py-3 bg-white hover:bg-gray-50 text-purple-600 border border-purple-200 font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-solid fa-trophy mr-1"></i> 7화음 랭킹 보기</button>
         </div>
 
         <!-- Game Views -->
@@ -344,6 +371,27 @@
             </div>
         </div>
 
+        <div id="seventh-play-game-view" class="view-section flex-1 flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <div class="text-sm font-semibold text-gray-500">문제 <span id="seventh-play-progress" class="text-purple-600">1/5</span></div>
+                <div class="font-mono text-lg font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-lg"><i class="fa-regular fa-clock mr-1 text-gray-500"></i><span id="seventh-play-timer">00:00.0</span></div>
+            </div>
+
+            <div class="mb-2 bg-gray-50 p-4 rounded-xl text-center shadow-inner border border-gray-200">
+                <div id="seventh-play-status" class="text-xl font-bold text-purple-600 mb-3 h-8">준비...</div>
+                <div class="flex space-x-2">
+                    <div id="seventh-box-0" class="w-full h-24 border-2 border-gray-300 rounded-xl flex items-center justify-center flex-col transition-all bg-white"></div>
+                    <div id="seventh-box-1" class="w-full h-24 border-2 border-gray-300 rounded-xl flex items-center justify-center flex-col transition-all bg-white"></div>
+                    <div id="seventh-box-2" class="w-full h-24 border-2 border-gray-300 rounded-xl flex items-center justify-center flex-col transition-all bg-white"></div>
+                </div>
+                <div class="mt-4 text-[11px] text-gray-500 text-left bg-white p-2 rounded border border-gray-100 leading-tight">
+                    <i class="fa-solid fa-circle-info text-purple-500 mr-1"></i>건반으로 7화음을 누르세요. (자리바꿈 허용)<br>
+                    <i class="fa-solid fa-keyboard text-purple-500 mr-1 mt-1"></i>PC: <span class="font-mono">A(도) W(도#) S(레) E(레#) D(미) F(파) T(파#) G(솔) Y(솔#) H(라) U(라#) J(시) K(도)</span>
+                </div>
+            </div>
+            <p id="seventh-play-feedback-msg" class="text-center text-sm font-bold h-5 text-red-500 transition-opacity opacity-0 mt-2">틀린 마디가 있습니다. 다시 시도하세요!</p>
+        </div>
+
         <!-- Result View -->
         <div id="result-view" class="view-section flex-1 flex flex-col justify-center items-center text-center">
             <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mb-6 shadow-inner">
@@ -412,24 +460,45 @@
                 const view = document.getElementById(viewId);
                 if (view) view.classList.add('active');
 
-                if (viewId === 'triad-play-start-view') setupMIDI();
+                if (viewId === 'triad-play-start-view' || viewId === 'seventh-play-start-view') setupMIDI();
             }
         };
 
         let startTime = 0; let timerInterval = null; let finalTimeMs = 0;
         let currentIndex = 0; let currentQuestions = [];
         
-        let synth = null; let metronomeSynth = null;
-        let triadPlayBeat = -1; let triadMeasurePassed = [false, false, false];
-        let triadActivePcs = new Set(); let triadLoopId = null;
+        let synth = null; let synthFilter = null; let metronomeSynth = null;
+        let chordPlayBeat = -1; let chordMeasurePassed = [false, false, false];
+        let chordActivePcs = new Set(); let chordLoopId = null;
 
         const VF = Vex.Flow;
 
         const audioSetup = async () => {
             if (!synth) {
                 await Tone.start();
-                synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                metronomeSynth = new Tone.MembraneSynth().toDestination();
+                // 덜 쨍하고 따뜻한 삼각파 + 로우패스 필터 + 볼륨 -6dB 설정
+                synthFilter = new Tone.Filter({
+                    type: "lowpass",
+                    frequency: 1400,
+                    rolloff: -12
+                }).toDestination();
+
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    volume: -6,
+                    oscillator: {
+                        type: "triangle"
+                    },
+                    envelope: {
+                        attack: 0.02,
+                        decay: 0.25,
+                        sustain: 0.35,
+                        release: 0.55
+                    }
+                }).connect(synthFilter);
+
+                metronomeSynth = new Tone.MembraneSynth({
+                    volume: -8
+                }).toDestination();
                 setupMIDI();
             }
         };
@@ -525,7 +594,21 @@
             { suffix: 'dim', pcs: [0, 3, 6] }, { suffix: 'aug', pcs: [0, 4, 8] },
             { suffix: 'sus4', pcs: [0, 5, 7] }
         ];
-        const TRIAD_ROOTS = [
+        const SEVENTH_TYPES = [
+            { suffix: 'maj7', pcs: [0, 4, 7, 11] },
+            { suffix: '7', pcs: [0, 4, 7, 10] },
+            { suffix: 'mMaj7', pcs: [0, 3, 7, 11] },
+            { suffix: 'm7', pcs: [0, 3, 7, 10] },
+            { suffix: 'augMaj7', pcs: [0, 4, 8, 11] },
+            { suffix: 'aug7', pcs: [0, 4, 8, 10] },
+            { suffix: '7(b5)', pcs: [0, 4, 6, 10] },
+            { suffix: '7sus4', pcs: [0, 5, 7, 10] },
+            { suffix: '6', pcs: [0, 4, 7, 9] },
+            { suffix: 'm6', pcs: [0, 3, 7, 9] },
+            { suffix: 'm7(b5)', pcs: [0, 3, 6, 10] },
+            { suffix: 'dim7', pcs: [0, 3, 6, 9] }
+        ];
+        const CHORD_ROOTS = [
             { name: 'C', val: 0 }, { name: 'C#', val: 1 }, { name: 'D', val: 2 }, 
             { name: 'Eb', val: 3 }, { name: 'E', val: 4 }, { name: 'F', val: 5 }, 
             { name: 'F#', val: 6 }, { name: 'G', val: 7 }, { name: 'Ab', val: 8 }, 
@@ -533,7 +616,7 @@
         ];
 
         function generateTriadQuestion() {
-            const root = TRIAD_ROOTS[Math.floor(Math.random() * TRIAD_ROOTS.length)];
+            const root = CHORD_ROOTS[Math.floor(Math.random() * CHORD_ROOTS.length)];
             const type = TRIAD_TYPES[Math.floor(Math.random() * TRIAD_TYPES.length)];
             return {
                 name: `${root.name} ${type.suffix}`, rootName: root.name, quality: type.suffix,
@@ -542,25 +625,46 @@
             };
         }
 
+        function generateSeventhQuestion() {
+            const root = CHORD_ROOTS[Math.floor(Math.random() * CHORD_ROOTS.length)];
+            const type = SEVENTH_TYPES[Math.floor(Math.random() * SEVENTH_TYPES.length)];
+            return {
+                name: `${root.name}${type.suffix}`, rootName: root.name, quality: type.suffix,
+                pcs: type.pcs.map(p => (root.val + p) % 12),
+                midiNotes: type.pcs.map(p => 60 + root.val + p)
+            };
+        }
+
         // --- MIDI & Keyboard Setup ---
         function updateMidiUI(status, deviceName = "") {
-            const indicator = document.getElementById('midi-status-indicator');
-            const text = document.getElementById('midi-status-text');
-            if(!indicator || !text) return;
+            const targets = [
+                {
+                    indicator: document.getElementById('midi-status-indicator'),
+                    text: document.getElementById('midi-status-text')
+                },
+                {
+                    indicator: document.getElementById('midi-status-indicator-seventh'),
+                    text: document.getElementById('midi-status-text-seventh')
+                }
+            ];
 
-            if(status === 'connected') {
-                indicator.className = "w-3 h-3 rounded-full bg-green-500 mr-2 animate-pulse flex-shrink-0";
-                text.textContent = `연결됨: ${deviceName}`;
-                text.className = "text-sm font-bold text-green-600 truncate w-[180px] text-left";
-            } else if(status === 'disconnected') {
-                indicator.className = "w-3 h-3 rounded-full bg-gray-400 mr-2 flex-shrink-0";
-                text.textContent = "MIDI 기기 없음 (PC키보드 사용)";
-                text.className = "text-sm font-medium text-gray-600 text-left";
-            } else if(status === 'denied') {
-                indicator.className = "w-3 h-3 rounded-full bg-red-500 mr-2 flex-shrink-0";
-                text.textContent = "MIDI 권한 거부됨";
-                text.className = "text-sm font-bold text-red-500 text-left";
-            }
+            targets.forEach(({ indicator, text }) => {
+                if(!indicator || !text) return;
+
+                if(status === 'connected') {
+                    indicator.className = "w-3 h-3 rounded-full bg-green-500 mr-2 animate-pulse flex-shrink-0";
+                    text.textContent = `연결됨: ${deviceName}`;
+                    text.className = "text-sm font-bold text-green-600 truncate w-[180px] text-left";
+                } else if(status === 'disconnected') {
+                    indicator.className = "w-3 h-3 rounded-full bg-gray-400 mr-2 flex-shrink-0";
+                    text.textContent = "MIDI 기기 없음 (PC키보드 사용)";
+                    text.className = "text-sm font-medium text-gray-600 text-left";
+                } else if(status === 'denied') {
+                    indicator.className = "w-3 h-3 rounded-full bg-red-500 mr-2 flex-shrink-0";
+                    text.textContent = "MIDI 권한 거부됨";
+                    text.className = "text-sm font-bold text-red-500 text-left";
+                }
+            });
         }
 
         window.requestMidiAgain = function() { setupMIDI(); }
@@ -586,25 +690,29 @@
             else updateMidiUI('disconnected');
         }
 
+        function isPlayModeActive() {
+            return appState.currentMode === 'triad-play' || appState.currentMode === 'seventh-play';
+        }
+
         function onMIDIMessage(msg) {
-            if(appState.currentMode !== 'triad-play') return;
+            if(!isPlayModeActive()) return;
             const [cmd, note, vel] = msg.data;
-            if (cmd === 144 && vel > 0) triggerTriadNoteOnRobust(note);
-            else if (cmd === 128 || (cmd === 144 && vel === 0)) triggerTriadNoteOffRobust(note);
+            if (cmd === 144 && vel > 0) triggerChordNoteOnRobust(note);
+            else if (cmd === 128 || (cmd === 144 && vel === 0)) triggerChordNoteOffRobust(note);
         }
 
         let rawActiveNotes = new Set();
-        function triggerTriadNoteOnRobust(note) {
+        function triggerChordNoteOnRobust(note) {
             rawActiveNotes.add(note);
-            triadActivePcs = new Set(Array.from(rawActiveNotes).map(n => n % 12));
+            chordActivePcs = new Set(Array.from(rawActiveNotes).map(n => n % 12));
             if(synth) synth.triggerAttack(Tone.Frequency(note, "midi").toFrequency());
-            checkTriadPlayRealtime();
+            checkChordPlayRealtime();
         }
-        function triggerTriadNoteOffRobust(note) {
+        function triggerChordNoteOffRobust(note) {
             rawActiveNotes.delete(note);
-            triadActivePcs = new Set(Array.from(rawActiveNotes).map(n => n % 12));
+            chordActivePcs = new Set(Array.from(rawActiveNotes).map(n => n % 12));
             if(synth) synth.triggerRelease(Tone.Frequency(note, "midi").toFrequency());
-            checkTriadPlayRealtime();
+            checkChordPlayRealtime();
         }
 
         const pcKeyMap = {
@@ -612,24 +720,25 @@
             'A':60, 'W':61, 'S':62, 'E':63, 'D':64, 'F':65, 'T':66, 'G':67, 'Y':68, 'H':69, 'U':70, 'J':71, 'K':72
         };
         window.addEventListener('keydown', e => {
-            if(appState.currentMode === 'triad-play' && pcKeyMap[e.key] && !e.repeat) triggerTriadNoteOnRobust(pcKeyMap[e.key]);
+            if(isPlayModeActive() && pcKeyMap[e.key] && !e.repeat) triggerChordNoteOnRobust(pcKeyMap[e.key]);
         });
         window.addEventListener('keyup', e => {
-            if(appState.currentMode === 'triad-play' && pcKeyMap[e.key]) triggerTriadNoteOffRobust(pcKeyMap[e.key]);
+            if(isPlayModeActive() && pcKeyMap[e.key]) triggerChordNoteOffRobust(pcKeyMap[e.key]);
         });
 
-        function checkTriadPlayRealtime() {
-            if (triadPlayBeat < 4 || triadPlayBeat >= 16) return;
-            const measureIdx = Math.floor((triadPlayBeat - 4) / 4);
+        function checkChordPlayRealtime() {
+            if (chordPlayBeat < 4 || chordPlayBeat >= 16) return;
+            const measureIdx = Math.floor((chordPlayBeat - 4) / 4);
             if (measureIdx < 0 || measureIdx > 2) return;
-            if (triadMeasurePassed[measureIdx]) return;
+            if (chordMeasurePassed[measureIdx]) return;
 
             const q = currentQuestions[currentIndex][measureIdx];
-            const isCorrect = q.pcs.every(pc => triadActivePcs.has(pc)) && triadActivePcs.size === q.pcs.length && triadActivePcs.size > 0;
+            const isCorrect = q.pcs.every(pc => chordActivePcs.has(pc)) && chordActivePcs.size === q.pcs.length && chordActivePcs.size > 0;
             
             if (isCorrect) {
-                triadMeasurePassed[measureIdx] = true;
-                const box = document.getElementById(`triad-box-${measureIdx}`);
+                chordMeasurePassed[measureIdx] = true;
+                const boxPrefix = appState.currentMode === 'seventh-play' ? 'seventh-box' : 'triad-box';
+                const box = document.getElementById(`${boxPrefix}-${measureIdx}`);
                 if(box) {
                     box.classList.remove('bg-white', 'border-gray-300');
                     box.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
@@ -643,6 +752,7 @@
                 const map = {
                     'key': 'leaderboard_key', 'scale': 'leaderboard_scale',
                     'triad-play': 'leaderboard_triad_play', 'triad-listen': 'leaderboard_triad_listen',
+                    'seventh-play': 'leaderboard_seventh_play',
                     'interval': 'leaderboard_interval'
                 };
                 return map[mode] || 'leaderboard_key';
@@ -749,7 +859,19 @@
                 }
                 currentIndex = 0;
                 gameLogic.setupGameUI('triad-play');
-                gameLogic.loadTriadPlayQuestion();
+                gameLogic.loadChordPlayQuestion('triad-play');
+            },
+
+            startSeventhPlayGame: async () => {
+                await audioSetup();
+                appState.currentMode = 'seventh-play';
+                currentQuestions = [];
+                for(let i=0; i<5; i++) {
+                    currentQuestions.push([generateSeventhQuestion(), generateSeventhQuestion(), generateSeventhQuestion()]);
+                }
+                currentIndex = 0;
+                gameLogic.setupGameUI('seventh-play');
+                gameLogic.loadChordPlayQuestion('seventh-play');
             },
 
             setupGameUI: (mode) => {
@@ -802,13 +924,11 @@
                 q.pattern.forEach(p => notes.push(notes[notes.length - 1] + p));
                 q.midiNotes = notes;
 
-                // --- 🌟 새롭게 추가되는 '정통 화성학' 음표 표기 로직 ---
                 const rootLetter = q.root.charAt(0).toLowerCase();
                 const baseLetters = ['c', 'd', 'e', 'f', 'g', 'a', 'b'];
                 const baseValues = { 'c': 0, 'd': 2, 'e': 4, 'f': 5, 'g': 7, 'a': 9, 'b': 11 };
                 const rootBaseIdx = baseLetters.indexOf(rootLetter);
 
-                // 스케일 종류에 따른 고유 도수(Degree) 배열 (7음계 vs 5음계 펜타토닉)
                 let degreePattern = [0, 1, 2, 3, 4, 5, 6, 7]; 
                 if (q.type === 'major pentatonic') degreePattern = [0, 1, 2, 4, 5, 7];
                 else if (q.type === 'minor pentatonic') degreePattern = [0, 2, 3, 4, 6, 7];
@@ -821,25 +941,22 @@
                     const targetPc = midi % 12;
                     const basePc = baseValues[letterName];
                     
-                    // 해당 알파벳의 기본 건반 위치(basePc)와 목표 위치(targetPc)의 차이를 계산하여 임시표 결정
                     let diff = targetPc - basePc;
-                    if (diff > 6) diff -= 12;  // C에서 Bbb 등 극단적 조표 보정
-                    if (diff < -6) diff += 12; // B에서 C# 등 옥타브 경계 보정
+                    if (diff > 6) diff -= 12;
+                    if (diff < -6) diff += 12;
                     
                     let acc = '';
                     if (diff === 1) acc = '#';
-                    else if (diff === 2) acc = '##'; // 겹올림표
+                    else if (diff === 2) acc = '##';
                     else if (diff === -1) acc = 'b';
-                    else if (diff === -2) acc = 'bb'; // 겹내림표
+                    else if (diff === -2) acc = 'bb';
                     
-                    // 기준(C4)으로부터 몇 옥타브 위에 있는지 정확한 위치 계산
                     const currentOctave = 4 + Math.floor((rootBaseIdx + expectedDegree) / 7);
                     
                     let note = new VF.StaveNote({ keys: [`${letterName}/${currentOctave}`], duration: "q" });
                     if (acc) note.addModifier(new VF.Accidental(acc));
                     return note;
                 });
-                // --- 변경 로직 끝 ---
 
                 const voice = new VF.Voice({ num_beats: notes.length, beat_value: 4 });
                 voice.addTickables(vfNotes);
@@ -884,33 +1001,37 @@
                 setTimeout(() => gameLogic.playTriadListen(), 500);
             },
 
-            loadTriadPlayQuestion: () => {
-                document.getElementById('triad-play-progress').textContent = `${currentIndex + 1}/${currentQuestions.length}`;
+            loadChordPlayQuestion: (mode) => {
+                const isSeventh = mode === 'seventh-play';
+                const boxPrefix = isSeventh ? 'seventh-box' : 'triad-box';
+                const ringColor = isSeventh ? 'ring-purple-400' : 'ring-amber-400';
+
+                document.getElementById(`${mode}-progress`).textContent = `${currentIndex + 1}/${currentQuestions.length}`;
                 Tone.Transport.bpm.value = 80;
-                triadPlayBeat = -1;
-                triadMeasurePassed = [false, false, false];
+                chordPlayBeat = -1;
+                chordMeasurePassed = [false, false, false];
                 
                 [0,1,2].forEach(i => {
-                    const box = document.getElementById(`triad-box-${i}`);
+                    const box = document.getElementById(`${boxPrefix}-${i}`);
                     box.className = 'w-full h-24 border-2 border-gray-300 rounded-xl flex items-center justify-center flex-col transition-all bg-white shadow-sm';
-                    box.innerHTML = `<span class="text-gray-400 text-sm font-semibold mb-1">마디 ${i+1}</span><strong class="text-2xl">${currentQuestions[currentIndex][i].name}</strong>`;
+                    box.innerHTML = `<span class="text-gray-400 text-sm font-semibold mb-1">마디 ${i+1}</span><strong class="text-xl">${currentQuestions[currentIndex][i].name}</strong>`;
                 });
 
-                if(triadLoopId !== null) Tone.Transport.clear(triadLoopId);
+                if(chordLoopId !== null) Tone.Transport.clear(chordLoopId);
                 
-                triadLoopId = Tone.Transport.scheduleRepeat((time) => {
-                    triadPlayBeat++;
-                    const statusEl = document.getElementById('triad-play-status');
+                chordLoopId = Tone.Transport.scheduleRepeat((time) => {
+                    chordPlayBeat++;
+                    const statusEl = document.getElementById(`${mode}-status`);
                     
-                    if (triadPlayBeat < 4) {
+                    if (chordPlayBeat < 4) {
                         metronomeSynth.triggerAttackRelease("C5", "32n", time);
                         Tone.Draw.schedule(() => {
-                            if(statusEl) statusEl.textContent = `준비... ${4 - triadPlayBeat}`;
+                            if(statusEl) statusEl.textContent = `준비... ${4 - chordPlayBeat}`;
                         }, time);
                     }
-                    else if (triadPlayBeat < 16) {
-                        const measureIdx = Math.floor((triadPlayBeat - 4) / 4);
-                        const beatInMeasure = (triadPlayBeat - 4) % 4;
+                    else if (chordPlayBeat < 16) {
+                        const measureIdx = Math.floor((chordPlayBeat - 4) / 4);
+                        const beatInMeasure = (chordPlayBeat - 4) % 4;
                         
                         if (beatInMeasure === 0) metronomeSynth.triggerAttackRelease("G4", "32n", time);
                         else metronomeSynth.triggerAttackRelease("C4", "32n", time);
@@ -918,32 +1039,32 @@
                         Tone.Draw.schedule(() => {
                             if(statusEl) statusEl.textContent = `${measureIdx + 1}마디 연주 중!`;
                             [0,1,2].forEach(i => {
-                                const box = document.getElementById(`triad-box-${i}`);
+                                const box = document.getElementById(`${boxPrefix}-${i}`);
                                 if(box) {
                                     box.classList.toggle('ring-4', i === measureIdx);
-                                    box.classList.toggle('ring-amber-400', i === measureIdx);
+                                    box.classList.toggle(ringColor, i === measureIdx);
                                     box.classList.toggle('scale-105', i === measureIdx);
                                 }
                             });
                         }, time);
                     }
-                    else if (triadPlayBeat === 16) {
+                    else if (chordPlayBeat === 16) {
                         Tone.Transport.stop();
                         Tone.Draw.schedule(() => {
                             if(statusEl) statusEl.textContent = "확인 중...";
                             [0,1,2].forEach(i => {
-                                const box = document.getElementById(`triad-box-${i}`);
-                                if(box) box.classList.remove('ring-4', 'ring-amber-400', 'scale-105');
+                                const box = document.getElementById(`${boxPrefix}-${i}`);
+                                if(box) box.classList.remove('ring-4', ringColor, 'scale-105');
                             });
                             
-                            if (triadMeasurePassed[0] && triadMeasurePassed[1] && triadMeasurePassed[2]) {
+                            if (chordMeasurePassed[0] && chordMeasurePassed[1] && chordMeasurePassed[2]) {
                                 currentIndex++;
                                 if (currentIndex >= currentQuestions.length) gameLogic.endGame();
-                                else setTimeout(() => { gameLogic.loadTriadPlayQuestion(); }, 1000);
+                                else setTimeout(() => { gameLogic.loadChordPlayQuestion(mode); }, 1000);
                             } else {
-                                const msg = document.getElementById('triad-play-feedback-msg');
+                                const msg = document.getElementById(`${mode}-feedback-msg`);
                                 msg.style.opacity = '1';
-                                setTimeout(() => { msg.style.opacity = '0'; gameLogic.loadTriadPlayQuestion(); }, 2000);
+                                setTimeout(() => { msg.style.opacity = '0'; gameLogic.loadChordPlayQuestion(mode); }, 2000);
                             }
                         }, time);
                     }
@@ -1096,7 +1217,8 @@
                 if(appState.currentMode === 'key') subtitle = "모든 조표를 마스터하셨군요!"; 
                 else if(appState.currentMode === 'scale') subtitle = "스케일과 모드를 완벽히 이해하셨네요!";
                 else if(appState.currentMode === 'interval') subtitle = "음정에 대한 감각이 뛰어나시네요!";
-                else if(appState.currentMode === 'triad-play') subtitle = "화음 연주 마스터가 되셨군요!";
+                else if(appState.currentMode === 'triad-play') subtitle = "3화음 연주 마스터가 되셨군요!";
+                else if(appState.currentMode === 'seventh-play') subtitle = "7화음 연주 마스터가 되셨군요!";
                 else subtitle = "절대음감 화음 청취자시군요!";
                 
                 document.getElementById('result-subtitle').textContent = subtitle;
@@ -1127,6 +1249,7 @@
             else if(appState.currentMode === 'scale') gameLogic.startScaleGame();
             else if(appState.currentMode === 'interval') gameLogic.startIntervalGame();
             else if(appState.currentMode === 'triad-play') gameLogic.startTriadPlayGame();
+            else if(appState.currentMode === 'seventh-play') gameLogic.startSeventhPlayGame();
             else gameLogic.startTriadListenGame();
         });
         document.getElementById('btn-result-leaderboard').addEventListener('click', () => {
