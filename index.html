@@ -42,9 +42,10 @@
             75% { transform: translateX(5px); }
         }
         
-        /* VexFlow canvas styling */
+        /* VexFlow & SVG interaction styling */
         #notation-canvas { width: 100%; display: flex; justify-content: center; }
-        #key2-notation-canvas svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+        #key2-notation-canvas svg,
+        #voicing-piano-svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
     </style>
 </head>
 <body class="bg-gray-100 flex items-center justify-center min-h-screen text-gray-800">
@@ -55,7 +56,7 @@
         <!-- 0. Main Menu View -->
         <!-- ========================================== -->
         <div id="menu-view" class="view-section active flex-1 flex flex-col w-full h-full overflow-hidden">
-            <div class="mb-6 text-center flex-shrink-0 pt-4">
+            <div class="mb-5 text-center flex-shrink-0 pt-3">
                 <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
                     <i class="fa-solid fa-music text-indigo-600 text-2xl"></i>
                 </div>
@@ -63,64 +64,84 @@
                 <p class="text-gray-500 text-xs mt-1">원하는 훈련을 선택하세요</p>
             </div>
 
-            <div class="flex-1 overflow-y-auto pb-4 space-y-3 w-full px-1 scrollbar-hide">
-                <button onclick="appState.showView('key-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-indigo-300 transition-all text-left w-full group">
-                    <div class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-100 transition-colors"><i class="fa-solid fa-key text-indigo-600 text-lg"></i></div>
-                    <div class="ml-4 flex-1">
+            <div class="flex-1 overflow-y-auto pb-4 space-y-2.5 w-full px-1 scrollbar-hide">
+                <button onclick="appState.showView('key-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-indigo-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-indigo-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-100 transition-colors"><i class="fa-solid fa-key text-indigo-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
                         <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-indigo-700 transition-colors">1. 조표 마스터</h3>
                         <p class="text-xs text-gray-500">악보를 보고 메이저/마이너 키 맞추기</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-400"></i>
                 </button>
 
-                <button onclick="appState.showView('key2-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-violet-300 transition-all text-left w-full group">
-                    <div class="w-12 h-12 bg-violet-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-violet-100 transition-colors"><i class="fa-solid fa-pen-nib text-violet-600 text-lg"></i></div>
-                    <div class="ml-4 flex-1">
+                <button onclick="appState.showView('key2-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-violet-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-violet-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-violet-100 transition-colors"><i class="fa-solid fa-pen-nib text-violet-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
                         <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-violet-700 transition-colors">2. 조표 마스터 2</h3>
                         <p class="text-xs text-gray-500">키를 보고 나란한 조와 조표 직접 그리기</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-violet-400"></i>
                 </button>
 
-                <button onclick="appState.showView('scale-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-blue-300 transition-all text-left w-full group">
-                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors"><i class="fa-solid fa-compact-disc text-blue-600 text-lg"></i></div>
-                    <div class="ml-4 flex-1">
+                <button onclick="appState.showView('scale-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-blue-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors"><i class="fa-solid fa-compact-disc text-blue-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
                         <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-blue-700 transition-colors">3. 스케일/모드 마스터</h3>
                         <p class="text-xs text-gray-500">13가지 음계 악보 보고 이름 맞추기</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-blue-400"></i>
                 </button>
 
-                <button onclick="appState.showView('interval-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-emerald-300 transition-all text-left w-full group">
-                    <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors"><i class="fa-solid fa-arrows-up-down text-emerald-600 text-lg"></i></div>
-                    <div class="ml-4 flex-1">
+                <button onclick="appState.showView('interval-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-emerald-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors"><i class="fa-solid fa-arrows-up-down text-emerald-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
                         <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-emerald-700 transition-colors">4. 음정 마스터</h3>
                         <p class="text-xs text-gray-500">두 음을 보고 성질과 도수 맞추기</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-emerald-400"></i>
                 </button>
 
-                <button onclick="appState.showView('triad-play-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-amber-300 transition-all text-left w-full group">
-                    <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-amber-100 transition-colors"><i class="fa-solid fa-keyboard text-amber-600 text-lg"></i></div>
-                    <div class="ml-4 flex-1">
+                <button onclick="appState.showView('triad-play-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-amber-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-amber-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-amber-100 transition-colors"><i class="fa-solid fa-keyboard text-amber-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
                         <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-amber-700 transition-colors">5. 3화음 연주 실습</h3>
                         <p class="text-xs text-gray-500">메트로놈에 맞춰 건반 화음 연주</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-amber-400"></i>
                 </button>
 
-                <button onclick="appState.showView('seventh-play-start-view')" class="flex items-center p-4 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-purple-300 transition-all text-left w-full group">
-                    <div class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-purple-100 transition-colors"><i class="fa-solid fa-layer-group text-purple-600 text-lg"></i></div>
-                    <div class="ml-4 flex-1">
+                <button onclick="appState.showView('seventh-play-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-purple-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-purple-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-purple-100 transition-colors"><i class="fa-solid fa-layer-group text-purple-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
                         <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-purple-700 transition-colors">6. 7화음 연주 실습</h3>
                         <p class="text-xs text-gray-500">12가지 7화음을 메트로놈에 맞춰 연주</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-purple-400"></i>
                 </button>
+
+                <button onclick="appState.showView('tension-filter-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-rose-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-rose-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-rose-100 transition-colors"><i class="fa-solid fa-filter text-rose-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
+                        <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-rose-700 transition-colors">7. 가용 텐션 판별 퀴즈</h3>
+                        <p class="text-xs text-gray-500">Key 맥락에서 어보이드 제외 가용 텐션 고르기</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-rose-400"></i>
+                </button>
+
+                <button onclick="appState.showView('voicing-upgrade-start-view')" class="flex items-center p-3.5 bg-white border border-gray-200 rounded-2xl hover:shadow-md hover:border-teal-300 transition-all text-left w-full group">
+                    <div class="w-11 h-11 bg-teal-50 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-teal-100 transition-colors"><i class="fa-solid fa-wand-magic-sparkles text-teal-600 text-base"></i></div>
+                    <div class="ml-3.5 flex-1">
+                        <h3 class="text-sm font-bold text-gray-800 mb-0.5 group-hover:text-teal-700 transition-colors">8. 텐션 보이싱 변환 퀴즈</h3>
+                        <p class="text-xs text-gray-500">기본 7화음을 Add / Rootless 텐션으로 연주</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-teal-400"></i>
+                </button>
             </div>
         </div>
 
-        <!-- Start Views -->
+        <!-- ========================================== -->
+        <!-- 1. Start Views -->
+        <!-- ========================================== -->
         <div id="key-start-view" class="view-section flex-1 flex flex-col justify-center items-center text-center">
             <button onclick="appState.showView('menu-view')" class="absolute top-6 left-6 text-gray-400 hover:text-gray-700"><i class="fa-solid fa-arrow-left text-xl"></i></button>
             <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mb-6 text-indigo-600 text-3xl shadow-inner"><i class="fa-solid fa-key"></i></div>
@@ -163,7 +184,7 @@
             <h2 class="text-xl font-bold mb-2">3화음 연주 실습</h2>
             <p class="text-gray-500 mb-4 text-sm break-keep">메트로놈 박자(80BPM)에 맞춰<br>1마디(4박)에 하나씩 화면의 화음을 연주하세요.<br><span class="text-xs text-amber-600 font-semibold">* MIDI 건반 또는 PC 키보드(A~K) 지원</span></p>
             
-            <div id="midi-status-container" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 mb-6 flex items-center justify-between">
+            <div class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 mb-6 flex items-center justify-between">
                 <div class="flex items-center">
                     <div id="midi-status-indicator" class="w-3 h-3 rounded-full bg-gray-300 mr-2 transition-colors"></div>
                     <span id="midi-status-text" class="text-sm font-medium text-gray-600 text-left">MIDI 연결 대기중...</span>
@@ -181,7 +202,7 @@
             <h2 class="text-xl font-bold mb-2">7화음 연주 실습</h2>
             <p class="text-gray-500 mb-4 text-sm break-keep">메트로놈 박자(80BPM)에 맞춰<br>1마디(4박)에 하나씩 화면의 7화음을 연주하세요.<br><span class="text-xs text-purple-600 font-semibold">* 12가지 7화음 · MIDI 건반 또는 PC 키보드(A~K) 지원</span></p>
             
-            <div id="midi-status-container-seventh" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 mb-6 flex items-center justify-between">
+            <div class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 mb-6 flex items-center justify-between">
                 <div class="flex items-center">
                     <div id="midi-status-indicator-seventh" class="w-3 h-3 rounded-full bg-gray-300 mr-2 transition-colors"></div>
                     <span id="midi-status-text-seventh" class="text-sm font-medium text-gray-600 text-left">MIDI 연결 대기중...</span>
@@ -193,7 +214,53 @@
             <button onclick="dbLogic.openLeaderboard('seventh-play')" class="w-full py-3 bg-white hover:bg-gray-50 text-purple-600 border border-purple-200 font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-solid fa-trophy mr-1"></i> 7화음 랭킹 보기</button>
         </div>
 
-        <!-- Game Views -->
+        <!-- 7. Tension Filter Start View -->
+        <div id="tension-filter-start-view" class="view-section flex-1 flex flex-col justify-center items-center text-center">
+            <button onclick="appState.showView('menu-view')" class="absolute top-6 left-6 text-gray-400 hover:text-gray-700"><i class="fa-solid fa-arrow-left text-xl"></i></button>
+            <div class="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mb-6 text-rose-600 text-3xl shadow-inner"><i class="fa-solid fa-filter"></i></div>
+            <h2 class="text-xl font-bold mb-2">가용 텐션 판별 퀴즈</h2>
+            <p class="text-gray-500 mb-6 text-sm break-keep">같은 코드라도 <strong>Key와 도수</strong>에 따라 가용 텐션이 달라집니다.<br>제시된 Key에서 어보이드 노트를 제외한<br><strong>가용 텐션만 모두 골라</strong> 제출하세요! (총 10문제)</p>
+            <div class="w-full bg-rose-50 border border-rose-100 rounded-xl p-3 mb-6 text-left text-xs text-rose-700 leading-relaxed">
+                <i class="fa-solid fa-lightbulb mr-1"></i><strong>핵심 규칙:</strong> 현재 Key의 다이아토닉 스케일 구성음 중, 코드톤(1·3·5·7)과 반음(단9도) 충돌하지 않는 온음 위의 음이 가용 텐션입니다.
+            </div>
+            <button onclick="gameLogic.startTensionFilterGame()" class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow-md mb-3 transition-colors">퀴즈 시작</button>
+            <button onclick="dbLogic.openLeaderboard('tension-filter')" class="w-full py-3 bg-white hover:bg-gray-50 text-rose-600 border border-rose-200 font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-solid fa-trophy mr-1"></i> 가용 텐션 랭킹 보기</button>
+        </div>
+
+        <!-- 8. Voicing Upgrade Start View -->
+        <div id="voicing-upgrade-start-view" class="view-section flex-1 flex flex-col justify-center items-center text-center">
+            <button onclick="appState.showView('menu-view')" class="absolute top-6 left-6 text-gray-400 hover:text-gray-700"><i class="fa-solid fa-arrow-left text-xl"></i></button>
+            <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mb-5 text-teal-600 text-3xl shadow-inner"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h2 class="text-xl font-bold mb-2">텐션 보이싱 변환 퀴즈</h2>
+            <p class="text-gray-500 mb-4 text-sm break-keep">건반에 표시된 기본 7화음을 보고<br>미션 텐션 코드로 업그레이드해 연주하세요! (총 10문제)</p>
+
+            <!-- 난이도 선택 -->
+            <div class="w-full grid grid-cols-2 gap-2 mb-4">
+                <button type="button" id="btn-voicing-mode-add" onclick="setVoicingDifficulty('add')" class="p-3 rounded-xl border-2 text-left transition-all border-teal-500 bg-teal-50">
+                    <div class="text-xs font-extrabold text-teal-700 mb-0.5">입문 · Add 모드</div>
+                    <div class="text-[11px] text-gray-600 leading-tight">기본 4성부(1·3·5·7) 위에 지정 텐션 추가</div>
+                </button>
+                <button type="button" id="btn-voicing-mode-rootless" onclick="setVoicingDifficulty('rootless')" class="p-3 rounded-xl border-2 text-left transition-all border-gray-200 bg-white hover:border-teal-300">
+                    <div class="text-xs font-extrabold text-gray-700 mb-0.5">실전 · Rootless/Drop</div>
+                    <div class="text-[11px] text-gray-500 leading-tight">1음·5음 생략 가능, 3·7음 + 텐션 필수</div>
+                </button>
+            </div>
+
+            <div class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 mb-5 flex items-center justify-between">
+                <div class="flex items-center">
+                    <div id="midi-status-indicator-voicing" class="w-3 h-3 rounded-full bg-gray-300 mr-2 transition-colors"></div>
+                    <span id="midi-status-text-voicing" class="text-sm font-medium text-gray-600 text-left">MIDI 연결 대기중...</span>
+                </div>
+                <button onclick="window.requestMidiAgain()" class="text-xs bg-white border border-gray-300 text-gray-600 px-2 py-1 flex-shrink-0 rounded hover:bg-gray-100 transition-colors shadow-sm"><i class="fa-solid fa-rotate-right mr-1"></i>확인</button>
+            </div>
+
+            <button onclick="gameLogic.startVoicingUpgradeGame()" class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-xl shadow-md mb-3 transition-colors">연주 시작</button>
+            <button onclick="dbLogic.openLeaderboard(voicingDifficulty === 'rootless' ? 'voicing-rootless' : 'voicing-add')" class="w-full py-3 bg-white hover:bg-gray-50 text-teal-600 border border-teal-200 font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-solid fa-trophy mr-1"></i> 선택 난이도 랭킹 보기</button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 2. Game Views -->
+        <!-- ========================================== -->
         <div id="key-game-view" class="view-section flex-1 flex flex-col">
             <div class="flex justify-between items-center mb-2">
                 <div class="text-sm font-semibold text-gray-500">문제 <span id="key-progress" class="text-indigo-600">1/15</span></div>
@@ -223,7 +290,6 @@
                 <div class="font-mono text-lg font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-lg"><i class="fa-regular fa-clock mr-1 text-gray-500"></i><span id="key2-timer">00:00.0</span></div>
             </div>
 
-            <!-- 출제 키 표시 -->
             <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 mb-3 text-center">
                 <span class="text-xs font-semibold text-violet-500 uppercase tracking-wider">출제 키</span>
                 <div class="mt-1 flex items-center justify-center space-x-2">
@@ -232,7 +298,6 @@
                 </div>
             </div>
 
-            <!-- 인터랙티브 오선지 -->
             <div class="mb-3">
                 <div class="flex justify-between items-center mb-1">
                     <label class="text-xs font-semibold text-gray-600">조표 그리기 (오선지 클릭: 추가 / 조표 클릭: 삭제)</label>
@@ -241,7 +306,6 @@
                 <div id="key2-staff-wrapper" class="bg-white rounded-xl flex justify-center items-center border-2 border-gray-200 shadow-inner h-32 overflow-hidden transition-colors">
                     <div id="key2-notation-canvas" class="w-full flex justify-center"></div>
                 </div>
-                <!-- 도구 버튼 -->
                 <div class="flex items-center justify-between mt-2 gap-2">
                     <div class="flex gap-1.5 flex-1">
                         <button type="button" id="btn-tool-sharp" class="flex-1 py-2 rounded-lg font-bold text-sm border transition-all bg-violet-600 text-white border-violet-600 shadow-sm">♯ 샵</button>
@@ -254,7 +318,6 @@
                 </div>
             </div>
 
-            <!-- 나란한 조 입력 -->
             <div class="mt-1">
                 <label id="key2-relative-label" class="block text-sm font-medium text-gray-700 mb-1">나란한 조 (minor Key)</label>
                 <input type="text" id="input-key2-relative" placeholder="ex) e, f#, bb" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-shadow outline-none text-lg bg-white">
@@ -400,7 +463,121 @@
             <p id="seventh-play-feedback-msg" class="text-center text-sm font-bold h-5 text-red-500 transition-opacity opacity-0 mt-2">틀린 마디가 있습니다. 다시 시도하세요!</p>
         </div>
 
-        <!-- Result View -->
+        <!-- 7. Key-Context Tension Filter Game View -->
+        <div id="tension-filter-game-view" class="view-section flex-1 flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="appState.showView('menu-view')" class="text-gray-400 hover:text-gray-600 text-sm"><i class="fa-solid fa-house"></i></button>
+                    <div class="text-sm font-semibold text-gray-500">문제 <span id="tension-filter-progress" class="text-rose-600">1/10</span></div>
+                </div>
+                <div class="font-mono text-lg font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-lg"><i class="fa-regular fa-clock mr-1 text-gray-500"></i><span id="tension-filter-timer">00:00.0</span></div>
+            </div>
+
+            <!-- Key + Chord Prompt & Staff -->
+            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3.5 mb-3 relative">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span id="tf-key-badge" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold tracking-wide">Key: G Major</span>
+                        <span id="tf-chord-name" class="text-2xl font-extrabold text-gray-800">Em7</span>
+                    </div>
+                    <button id="btn-play-tf-chord" class="w-9 h-9 bg-white border border-rose-200 text-rose-600 rounded-full hover:bg-rose-100 flex items-center justify-center transition-colors shadow-sm" title="코드 + 선택한 텐션 소리 듣기">
+                        <i class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                </div>
+                <div class="mt-2 bg-white rounded-xl border border-rose-100 flex items-center justify-between px-3 py-1 h-24">
+                    <div id="tf-notation-canvas" class="flex justify-center"></div>
+                    <div class="text-right pr-1">
+                        <div class="text-[11px] font-semibold text-gray-400">코드톤 (1·3·5·7)</div>
+                        <div id="tf-chord-tones" class="text-sm font-bold text-gray-700 font-mono mt-0.5">E · G · B · D</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tension Selection Grid -->
+            <div class="mb-2">
+                <div class="flex justify-between items-center mb-1.5">
+                    <label class="text-xs font-bold text-gray-600">현재 Key에서 가용 텐션을 모두 선택하세요</label>
+                    <button type="button" id="btn-tf-reset" class="text-[11px] text-gray-400 hover:text-gray-600 underline">선택 초기화</button>
+                </div>
+                <div id="tf-options-grid" class="grid grid-cols-2 gap-2">
+                    <!-- 6 tension buttons rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Feedback Banner (1-line theory explanation) -->
+            <div id="tf-feedback-box" class="mt-2 rounded-xl px-3 py-2.5 text-xs font-semibold leading-snug min-h-[54px] flex items-center justify-center text-center transition-all bg-gray-50 border border-gray-200 text-gray-500">
+                어보이드 노트를 제외하고 사용할 수 있는 텐션을 고르세요.
+            </div>
+
+            <div class="mt-auto pt-3">
+                <button id="btn-submit-tf" class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center">제출하기 <i class="fa-solid fa-check ml-2"></i></button>
+            </div>
+        </div>
+
+        <!-- 8. Voicing Upgrade Game View -->
+        <div id="voicing-upgrade-game-view" class="view-section flex-1 flex flex-col">
+            <div class="flex justify-between items-center mb-2.5">
+                <div class="flex items-center gap-2">
+                    <button onclick="appState.showView('menu-view')" class="text-gray-400 hover:text-gray-600 text-sm"><i class="fa-solid fa-house"></i></button>
+                    <div class="text-sm font-semibold text-gray-500">문제 <span id="voicing-upgrade-progress" class="text-teal-600">1/10</span></div>
+                    <span id="vu-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">입문 · Add</span>
+                </div>
+                <div class="font-mono text-lg font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-lg"><i class="fa-regular fa-clock mr-1 text-gray-500"></i><span id="voicing-upgrade-timer">00:00.0</span></div>
+            </div>
+
+            <!-- Mission Card -->
+            <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 mb-3">
+                <div class="flex items-center justify-between mb-1.5">
+                    <div class="text-xs font-semibold text-gray-500">
+                        기본 7화음: <strong id="vu-base-chord" class="text-indigo-700">CMaj7</strong>
+                        <span id="vu-base-tones" class="text-[11px] font-mono text-gray-500 ml-1">(C·E·G·B)</span>
+                    </div>
+                    <button id="btn-play-vu-base" class="w-7 h-7 bg-white border border-teal-200 text-teal-600 rounded-full hover:bg-teal-100 flex items-center justify-center transition-colors shadow-sm" title="기본 7화음 소리 듣기">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 py-1">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-600 text-white">MISSION</span>
+                    <span id="vu-target-chord" class="text-3xl font-extrabold text-gray-900 tracking-tight">CMaj7(9, 13)</span>
+                </div>
+
+                <!-- Live Degree Checklist Pills -->
+                <div id="vu-role-pills" class="flex flex-wrap justify-center gap-1.5 mt-2">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Interactive 2-Octave Piano Keyboard -->
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-2.5 mb-2.5">
+                <div class="flex items-center justify-between mb-1.5 px-1">
+                    <div class="flex items-center gap-3 text-[11px] text-gray-500">
+                        <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-blue-200 border border-blue-400 inline-block mr-1"></span>기본 7화음</span>
+                        <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block mr-1"></span>내 입력</span>
+                    </div>
+                    <button type="button" id="btn-vu-clear-keys" class="text-[11px] font-semibold text-gray-500 hover:text-teal-700 bg-white border border-gray-200 px-2 py-0.5 rounded">입력 초기화</button>
+                </div>
+                <div id="voicing-piano-container" class="w-full flex justify-center overflow-hidden rounded-lg bg-white border border-gray-200 p-1">
+                    <!-- 2-octave SVG keyboard rendered dynamically -->
+                </div>
+                <div class="mt-2 flex items-center justify-between px-1 text-xs">
+                    <span class="text-gray-500">입력 중인 음: <strong id="vu-pressed-notes" class="font-mono text-gray-800">-</strong></span>
+                </div>
+            </div>
+
+            <!-- Feedback / Rule Hint Box -->
+            <div id="vu-feedback-box" class="rounded-xl px-3 py-2.5 text-xs font-semibold text-center leading-snug bg-gray-50 border border-gray-200 text-gray-600 min-h-[48px] flex items-center justify-center transition-all">
+                MIDI 건반, PC 키보드(A~K) 또는 위 건반 클릭으로 연주하세요.
+            </div>
+
+            <div class="mt-auto pt-2 text-[11px] text-gray-400 text-center leading-tight">
+                <i class="fa-solid fa-keyboard text-teal-500 mr-1"></i>PC: <span class="font-mono">A(C) W(C#) S(D) E(D#) D(E) F(F) T(F#) G(G) Y(G#) H(A) U(A#) J(B) K(C)</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. Result View -->
+        <!-- ========================================== -->
         <div id="result-view" class="view-section flex-1 flex flex-col justify-center items-center text-center">
             <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mb-6 shadow-inner">
                 <i class="fa-solid fa-medal text-yellow-500 text-5xl"></i>
@@ -425,7 +602,9 @@
             <button onclick="appState.showView('menu-view')" class="mt-4 text-sm text-gray-400 hover:text-gray-600 underline underline-offset-4">메인 메뉴로 돌아가기</button>
         </div>
 
-        <!-- Leaderboard View -->
+        <!-- ========================================== -->
+        <!-- 4. Leaderboard View -->
+        <!-- ========================================== -->
         <div id="leaderboard-view" class="view-section flex-1 flex flex-col h-full">
             <div class="flex items-center mb-6">
                 <button onclick="appState.showView('menu-view')" class="text-gray-400 hover:text-gray-700 mr-4"><i class="fa-solid fa-arrow-left text-xl"></i></button>
@@ -464,11 +643,19 @@
                 if(window.Tone && Tone.Transport && Tone.Transport.state === 'started') {
                     Tone.Transport.stop();
                 }
+                if (viewId === 'menu-view' || viewId.endsWith('-start-view')) {
+                    clearInterval(timerInterval);
+                    rawActiveNotes.clear();
+                    voicingMouseNotes.clear();
+                    chordActivePcs.clear();
+                }
                 document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
                 const view = document.getElementById(viewId);
                 if (view) view.classList.add('active');
 
-                if (viewId === 'triad-play-start-view' || viewId === 'seventh-play-start-view') setupMIDI();
+                if (viewId === 'triad-play-start-view' || viewId === 'seventh-play-start-view' || viewId === 'voicing-upgrade-start-view') {
+                    setupMIDI();
+                }
             }
         };
 
@@ -481,9 +668,18 @@
 
         // Key Master 2 Interactive Staff State
         let key2CurrentTool = '#';
-        let key2PlacedAccidentals = []; // [{ type: '#' | 'b', letter: 'f', octave: 5, line: 0 }]
+        let key2PlacedAccidentals = [];
         let key2StaffMetrics = null;
         let key2SvgEl = null;
+
+        // Tension Filter State
+        let tfSelectedTensions = new Set();
+        let tfTransitionLock = false;
+
+        // Voicing Upgrade State
+        window.voicingDifficulty = 'add'; // 'add' | 'rootless'
+        let voicingMouseNotes = new Set();
+        let voicingTransitionLock = false;
 
         const SVG_NS = "http://www.w3.org/2000/svg";
         const SHARP_ORDER = ['f', 'c', 'g', 'd', 'a', 'e', 'b'];
@@ -515,20 +711,11 @@
 
                 synth = new Tone.PolySynth(Tone.Synth, {
                     volume: -6,
-                    oscillator: {
-                        type: "triangle"
-                    },
-                    envelope: {
-                        attack: 0.02,
-                        decay: 0.25,
-                        sustain: 0.35,
-                        release: 0.55
-                    }
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.25, sustain: 0.35, release: 0.55 }
                 }).connect(synthFilter);
 
-                metronomeSynth = new Tone.MembraneSynth({
-                    volume: -8
-                }).toDestination();
+                metronomeSynth = new Tone.MembraneSynth({ volume: -8 }).toDestination();
                 setupMIDI();
             }
         };
@@ -547,6 +734,54 @@
             s = s.replace(/\s*(major|minor|maj|min)\s*$/i, '');
             s = s.replace(/^([a-g][#b]?)m$/, '$1');
             return s.trim();
+        }
+
+        // --- Shared Music Theory Helpers ---
+        const LETTERS_UP = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+        const LETTER_PC  = { 'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11 };
+
+        function noteNameToPc(noteName) {
+            const letter = noteName.charAt(0).toUpperCase();
+            let pc = LETTER_PC[letter];
+            const acc = noteName.slice(1);
+            if (acc === '#') pc += 1;
+            else if (acc === '##') pc += 2;
+            else if (acc === 'b') pc -= 1;
+            else if (acc === 'bb') pc -= 2;
+            return ((pc % 12) + 12) % 12;
+        }
+
+        function pcToReadableName(pc, preferFlat = false) {
+            const flatNames  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+            const sharpNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+            return preferFlat ? flatNames[pc] : sharpNames[pc];
+        }
+
+        function spellTensionNote(rootName, degreeOffset, semitones, diatonicScaleNames, preferFlat) {
+            const rootPc = noteNameToPc(rootName);
+            const targetPc = (rootPc + semitones) % 12;
+
+            // 현재 Key의 다이아토닉 구성음이면 스케일의 정확한 표기 사용
+            const diatonicMatch = diatonicScaleNames.find(n => noteNameToPc(n) === targetPc);
+            if (diatonicMatch) return { name: diatonicMatch, pc: targetPc, isDiatonic: true };
+
+            // 논-다이아토닉이면 도수 알파벳 기준 표기 (단, 겹임시표/이명동음 예외는 읽기 쉽게 보정)
+            const rootLetterIdx = LETTERS_UP.indexOf(rootName.charAt(0).toUpperCase());
+            const targetLetter = LETTERS_UP[(rootLetterIdx + degreeOffset) % 7];
+            let diff = targetPc - LETTER_PC[targetLetter];
+            if (diff > 6) diff -= 12;
+            if (diff < -6) diff += 12;
+
+            let spelled = '';
+            if (diff === 0) spelled = targetLetter;
+            else if (diff === 1) spelled = targetLetter + '#';
+            else if (diff === -1) spelled = targetLetter + 'b';
+            else spelled = pcToReadableName(targetPc, preferFlat);
+
+            if (['E#', 'B#', 'Fb', 'Cb'].includes(spelled)) {
+                spelled = pcToReadableName(targetPc, preferFlat);
+            }
+            return { name: spelled, pc: targetPc, isDiatonic: false };
         }
 
         // --- Data ---
@@ -670,6 +905,481 @@
                 pcs: type.pcs.map(p => (root.val + p) % 12),
                 midiNotes: type.pcs.map(p => 60 + root.val + p)
             };
+        }
+
+        // --- 7. Key-Context Tension Filter Data & Generator ---
+        const MAJOR_KEY_SCALES = [
+            { keyName: 'C Major',  preferFlat: false, notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'] },
+            { keyName: 'G Major',  preferFlat: false, notes: ['G', 'A', 'B', 'C', 'D', 'E', 'F#'] },
+            { keyName: 'D Major',  preferFlat: false, notes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'] },
+            { keyName: 'A Major',  preferFlat: false, notes: ['A', 'B', 'C#', 'D', 'E', 'F#', 'G#'] },
+            { keyName: 'E Major',  preferFlat: false, notes: ['E', 'F#', 'G#', 'A', 'B', 'C#', 'D#'] },
+            { keyName: 'F Major',  preferFlat: true,  notes: ['F', 'G', 'A', 'Bb', 'C', 'D', 'E'] },
+            { keyName: 'Bb Major', preferFlat: true,  notes: ['Bb', 'C', 'D', 'Eb', 'F', 'G', 'A'] },
+            { keyName: 'Eb Major', preferFlat: true,  notes: ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D'] },
+            { keyName: 'Ab Major', preferFlat: true,  notes: ['Ab', 'Bb', 'C', 'Db', 'Eb', 'F', 'G'] },
+            { keyName: 'Db Major', preferFlat: true,  notes: ['Db', 'Eb', 'F', 'Gb', 'Ab', 'Bb', 'C'] }
+        ];
+
+        const DIATONIC_DEGREE_RULES = [
+            {
+                degree: 0, roman: 'IMaj7', modeName: 'Ionian', suffix: 'Maj7',
+                available: ['9', '13'],
+                avoid: { '11': { conflictRole: '3음', conflictIdx: 1 } }
+            },
+            {
+                degree: 1, roman: 'IIm7', modeName: 'Dorian', suffix: 'm7',
+                available: ['9', '11', '13'],
+                avoid: {}
+            },
+            {
+                degree: 2, roman: 'IIIm7', modeName: 'Phrygian', suffix: 'm7',
+                available: ['11'],
+                avoid: {
+                    'b9':  { conflictRole: '근음', conflictIdx: 0 },
+                    'b13': { conflictRole: '5음', conflictIdx: 2 }
+                }
+            },
+            {
+                degree: 3, roman: 'IVMaj7', modeName: 'Lydian', suffix: 'Maj7',
+                available: ['9', '#11', '13'],
+                avoid: {}
+            },
+            {
+                degree: 4, roman: 'V7', modeName: 'Mixolydian', suffix: '7',
+                available: ['9', '13'],
+                avoid: { '11': { conflictRole: '3음', conflictIdx: 1 } }
+            },
+            {
+                degree: 5, roman: 'VIm7', modeName: 'Aeolian', suffix: 'm7',
+                available: ['9', '11'],
+                avoid: { 'b13': { conflictRole: '5음', conflictIdx: 2 } }
+            },
+            {
+                degree: 6, roman: 'VIIm7(b5)', modeName: 'Locrian', suffix: 'm7(b5)',
+                available: ['11', 'b13'],
+                avoid: { 'b9': { conflictRole: '근음', conflictIdx: 0 } }
+            }
+        ];
+
+        const TENSION_SLOTS = [
+            { id: 'b9',  label: 'b9',  degreeOffset: 1, semitones: 1 },
+            { id: '9',   label: '9',   degreeOffset: 1, semitones: 2 },
+            { id: '11',  label: '11',  degreeOffset: 3, semitones: 5 },
+            { id: '#11', label: '#11', degreeOffset: 3, semitones: 6 },
+            { id: 'b13', label: 'b13', degreeOffset: 5, semitones: 8 },
+            { id: '13',  label: '13',  degreeOffset: 5, semitones: 9 }
+        ];
+
+        function generateTensionFilterQuestions(count = 10) {
+            const pool = [];
+            MAJOR_KEY_SCALES.forEach(k => {
+                DIATONIC_DEGREE_RULES.forEach(rule => {
+                    pool.push({ keyObj: k, rule });
+                });
+            });
+            const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, count);
+
+            return shuffled.map(({ keyObj, rule }) => {
+                const scale = keyObj.notes;
+                const d = rule.degree;
+                const chordTones = [
+                    scale[d % 7],
+                    scale[(d + 2) % 7],
+                    scale[(d + 4) % 7],
+                    scale[(d + 6) % 7]
+                ];
+                const rootName = chordTones[0];
+                const chordName = `${rootName}${rule.suffix}`;
+
+                // VexFlow 표기 및 오디오 MIDI 계산 (A, B 근음은 3옥타브에서 시작해 보표 안에 깔끔히 배치)
+                let octave = ['A', 'B'].includes(rootName.charAt(0)) ? 3 : 4;
+                let prevLetterIdx = -1;
+                const vexKeys = [];
+                const vexAccs = [];
+                const midiNotes = [];
+
+                chordTones.forEach(tName => {
+                    const letter = tName.charAt(0).toUpperCase();
+                    const acc = tName.slice(1);
+                    const lIdx = LETTERS_UP.indexOf(letter);
+                    if (prevLetterIdx !== -1 && lIdx <= prevLetterIdx) octave++;
+                    prevLetterIdx = lIdx;
+
+                    vexKeys.push(`${letter.toLowerCase()}${acc}/${octave}`);
+                    vexAccs.push(acc);
+                    const pc = noteNameToPc(tName);
+                    // 정확히 letter + octave 기준 MIDI 계산 (Cb 등 옥타브 경계 포함)
+                    let baseMidi = (octave + 1) * 12 + LETTER_PC[letter];
+                    if (acc === '#') baseMidi += 1;
+                    else if (acc === 'b') baseMidi -= 1;
+                    midiNotes.push(baseMidi);
+                });
+
+                const options = TENSION_SLOTS.map(slot => {
+                    const info = spellTensionNote(rootName, slot.degreeOffset, slot.semitones, scale, keyObj.preferFlat);
+                    const isAvailable = rule.available.includes(slot.id);
+                    const avoidMeta = rule.avoid[slot.id] || null;
+                    const isChordToneCollision = (rule.degree === 6 && slot.id === '#11');
+                    return {
+                        id: slot.id,
+                        label: slot.label,
+                        noteName: info.name,
+                        pc: info.pc,
+                        semitones: slot.semitones,
+                        isDiatonic: info.isDiatonic,
+                        isAvailable,
+                        avoidMeta,
+                        isChordToneCollision
+                    };
+                });
+
+                return {
+                    keyName: keyObj.keyName,
+                    chordName,
+                    roman: rule.roman,
+                    modeName: rule.modeName,
+                    chordTones,
+                    vexKeys,
+                    vexAccs,
+                    midiNotes,
+                    availableIds: rule.available,
+                    options
+                };
+            });
+        }
+
+        // --- 8. Voicing Upgrade Data & Generator ---
+        const VOICING_TEMPLATES = [
+            // Maj7 upgrades
+            { baseQuality: 'Maj7', baseIntervals: [0, 4, 7, 11], targetSuffix: 'Maj9',         tensions: [{ label: '9', semitones: 2 }] },
+            { baseQuality: 'Maj7', baseIntervals: [0, 4, 7, 11], targetSuffix: 'Maj7(9, 13)',  tensions: [{ label: '9', semitones: 2 }, { label: '13', semitones: 9 }] },
+            { baseQuality: 'Maj7', baseIntervals: [0, 4, 7, 11], targetSuffix: 'Maj7(13)',     tensions: [{ label: '13', semitones: 9 }] },
+            { baseQuality: 'Maj7', baseIntervals: [0, 4, 7, 11], targetSuffix: 'Maj7(#11)',    tensions: [{ label: '#11', semitones: 6 }] },
+            { baseQuality: 'Maj7', baseIntervals: [0, 4, 7, 11], targetSuffix: 'Maj9(#11)',    tensions: [{ label: '9', semitones: 2 }, { label: '#11', semitones: 6 }] },
+            // m7 upgrades
+            { baseQuality: 'm7',   baseIntervals: [0, 3, 7, 10], targetSuffix: 'm9',           tensions: [{ label: '9', semitones: 2 }] },
+            { baseQuality: 'm7',   baseIntervals: [0, 3, 7, 10], targetSuffix: 'm11',          tensions: [{ label: '11', semitones: 5 }] },
+            { baseQuality: 'm7',   baseIntervals: [0, 3, 7, 10], targetSuffix: 'm9(11)',       tensions: [{ label: '9', semitones: 2 }, { label: '11', semitones: 5 }] },
+            { baseQuality: 'm7',   baseIntervals: [0, 3, 7, 10], targetSuffix: 'm7(9, 13)',    tensions: [{ label: '9', semitones: 2 }, { label: '13', semitones: 9 }] },
+            // Dom7 upgrades
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '9',            tensions: [{ label: '9', semitones: 2 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '13',           tensions: [{ label: '13', semitones: 9 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '7(9, 13)',     tensions: [{ label: '9', semitones: 2 }, { label: '13', semitones: 9 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '7(b9)',        tensions: [{ label: 'b9', semitones: 1 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '7(#9)',        tensions: [{ label: '#9', semitones: 3 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '7(b13)',       tensions: [{ label: 'b13', semitones: 8 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '7(b9, b13)',   tensions: [{ label: 'b9', semitones: 1 }, { label: 'b13', semitones: 8 }] },
+            { baseQuality: '7',    baseIntervals: [0, 4, 7, 10], targetSuffix: '7(#11)',       tensions: [{ label: '#11', semitones: 6 }] }
+        ];
+
+        function generateVoicingUpgradeQuestions(count = 10) {
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                const root = CHORD_ROOTS[Math.floor(Math.random() * CHORD_ROOTS.length)];
+                const tpl = VOICING_TEMPLATES[Math.floor(Math.random() * VOICING_TEMPLATES.length)];
+                const preferFlat = root.name.includes('b') || root.name === 'F';
+
+                const baseMidis = tpl.baseIntervals.map(iv => 60 + root.val + iv);
+                const basePcs = tpl.baseIntervals.map(iv => (root.val + iv) % 12);
+                const baseToneNames = basePcs.map(pc => pcToReadableName(pc, preferFlat));
+
+                const tensions = tpl.tensions.map(t => ({
+                    label: t.label,
+                    pc: (root.val + t.semitones) % 12
+                }));
+
+                const rootPc = basePcs[0];
+                const thirdPc = basePcs[1];
+                const fifthPc = basePcs[2];
+                const seventhPc = basePcs[3];
+
+                const allowedPcs = new Set([...basePcs, ...tensions.map(t => t.pc)]);
+
+                list.push({
+                    rootName: root.name,
+                    preferFlat,
+                    baseChordName: `${root.name}${tpl.baseQuality}`,
+                    targetChordName: `${root.name}${tpl.targetSuffix}`,
+                    baseMidis,
+                    basePcs,
+                    baseToneNames,
+                    rootPc,
+                    thirdPc,
+                    fifthPc,
+                    seventhPc,
+                    tensions,
+                    allowedPcs
+                });
+            }
+            return list;
+        }
+
+        window.setVoicingDifficulty = function(mode) {
+            window.voicingDifficulty = mode;
+            const addBtn = document.getElementById('btn-voicing-mode-add');
+            const rootlessBtn = document.getElementById('btn-voicing-mode-rootless');
+            if (mode === 'add') {
+                addBtn.className = "p-3 rounded-xl border-2 text-left transition-all border-teal-500 bg-teal-50";
+                addBtn.querySelector('div').className = "text-xs font-extrabold text-teal-700 mb-0.5";
+                rootlessBtn.className = "p-3 rounded-xl border-2 text-left transition-all border-gray-200 bg-white hover:border-teal-300";
+                rootlessBtn.querySelector('div').className = "text-xs font-extrabold text-gray-700 mb-0.5";
+            } else {
+                rootlessBtn.className = "p-3 rounded-xl border-2 text-left transition-all border-teal-500 bg-teal-50";
+                rootlessBtn.querySelector('div').className = "text-xs font-extrabold text-teal-700 mb-0.5";
+                addBtn.className = "p-3 rounded-xl border-2 text-left transition-all border-gray-200 bg-white hover:border-teal-300";
+                addBtn.querySelector('div').className = "text-xs font-extrabold text-gray-700 mb-0.5";
+            }
+        };
+
+        // --- 2-Octave Interactive Piano Keyboard (C4 = 60 to B5 = 83) ---
+        const PIANO_WHITE_KEYS = [
+            { midi: 60, name: 'C' }, { midi: 62, name: 'D' }, { midi: 64, name: 'E' }, { midi: 65, name: 'F' },
+            { midi: 67, name: 'G' }, { midi: 69, name: 'A' }, { midi: 71, name: 'B' },
+            { midi: 72, name: 'C' }, { midi: 74, name: 'D' }, { midi: 76, name: 'E' }, { midi: 77, name: 'F' },
+            { midi: 79, name: 'G' }, { midi: 81, name: 'A' }, { midi: 83, name: 'B' }
+        ];
+        const PIANO_BLACK_KEYS = [
+            { midi: 61, afterWhiteIdx: 1 }, { midi: 63, afterWhiteIdx: 2 },
+            { midi: 66, afterWhiteIdx: 4 }, { midi: 68, afterWhiteIdx: 5 }, { midi: 70, afterWhiteIdx: 6 },
+            { midi: 73, afterWhiteIdx: 8 }, { midi: 75, afterWhiteIdx: 9 },
+            { midi: 78, afterWhiteIdx: 11 }, { midi: 80, afterWhiteIdx: 12 }, { midi: 82, afterWhiteIdx: 13 }
+        ];
+
+        function getVoicingActiveMidis() {
+            const combined = new Set();
+            rawActiveNotes.forEach(n => combined.add(n));
+            voicingMouseNotes.forEach(n => combined.add(n));
+            return combined;
+        }
+
+        function getVoicingActivePcs() {
+            const pcs = new Set();
+            getVoicingActiveMidis().forEach(n => pcs.add(n % 12));
+            return pcs;
+        }
+
+        function renderVoicingPiano() {
+            const container = document.getElementById('voicing-piano-container');
+            if (!container || appState.currentMode !== 'voicing-upgrade') return;
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            const activeMidis = getVoicingActiveMidis();
+            const activeDisplayMidis = new Set();
+            activeMidis.forEach(n => {
+                if (n >= 60 && n <= 83) activeDisplayMidis.add(n);
+                else activeDisplayMidis.add(60 + (n % 12));
+            });
+
+            const baseRoleByMidi = {};
+            const baseRoleLabels = ['R', '3', '5', '7'];
+            q.baseMidis.forEach((m, idx) => {
+                baseRoleByMidi[m] = baseRoleLabels[idx];
+            });
+
+            const keyW = 24;
+            const whiteH = 112;
+            const blackW = 15;
+            const blackH = 68;
+            const totalW = PIANO_WHITE_KEYS.length * keyW;
+
+            const svg = document.createElementNS(SVG_NS, "svg");
+            svg.setAttribute("id", "voicing-piano-svg");
+            svg.setAttribute("viewBox", `0 0 ${totalW} ${whiteH + 2}`);
+            svg.style.width = "100%";
+            svg.style.height = "116px";
+
+            // Draw White Keys
+            PIANO_WHITE_KEYS.forEach((k, idx) => {
+                const x = idx * keyW;
+                const isBase = Boolean(baseRoleByMidi[k.midi]);
+                const isPressed = activeDisplayMidis.has(k.midi);
+
+                const g = document.createElementNS(SVG_NS, "g");
+                g.style.cursor = "pointer";
+
+                const rect = document.createElementNS(SVG_NS, "rect");
+                rect.setAttribute("x", x + 0.5);
+                rect.setAttribute("y", 1);
+                rect.setAttribute("width", keyW - 1);
+                rect.setAttribute("height", whiteH);
+                rect.setAttribute("rx", "3");
+                rect.setAttribute("stroke", isPressed ? "#059669" : (isBase ? "#60a5fa" : "#d1d5db"));
+                rect.setAttribute("stroke-width", isPressed ? "1.6" : "1");
+                rect.setAttribute("fill", isPressed ? "#10b981" : (isBase ? "#dbeafe" : "#ffffff"));
+                g.appendChild(rect);
+
+                if (isBase) {
+                    const roleText = document.createElementNS(SVG_NS, "text");
+                    roleText.setAttribute("x", x + keyW / 2);
+                    roleText.setAttribute("y", whiteH - 22);
+                    roleText.setAttribute("text-anchor", "middle");
+                    roleText.setAttribute("font-size", "9");
+                    roleText.setAttribute("font-weight", "800");
+                    roleText.setAttribute("fill", isPressed ? "#ffffff" : "#1d4ed8");
+                    roleText.textContent = baseRoleByMidi[k.midi];
+                    g.appendChild(roleText);
+                }
+
+                const label = document.createElementNS(SVG_NS, "text");
+                label.setAttribute("x", x + keyW / 2);
+                label.setAttribute("y", whiteH - 7);
+                label.setAttribute("text-anchor", "middle");
+                label.setAttribute("font-size", "8.5");
+                label.setAttribute("font-weight", "600");
+                label.setAttribute("fill", isPressed ? "#ecfdf5" : "#9ca3af");
+                label.textContent = k.name;
+                g.appendChild(label);
+
+                g.addEventListener("click", () => toggleVoicingMouseKey(k.midi));
+                svg.appendChild(g);
+            });
+
+            // Draw Black Keys on top
+            PIANO_BLACK_KEYS.forEach(k => {
+                const x = k.afterWhiteIdx * keyW - blackW / 2;
+                const isBase = Boolean(baseRoleByMidi[k.midi]);
+                const isPressed = activeDisplayMidis.has(k.midi);
+
+                const g = document.createElementNS(SVG_NS, "g");
+                g.style.cursor = "pointer";
+
+                const rect = document.createElementNS(SVG_NS, "rect");
+                rect.setAttribute("x", x);
+                rect.setAttribute("y", 1);
+                rect.setAttribute("width", blackW);
+                rect.setAttribute("height", blackH);
+                rect.setAttribute("rx", "2.5");
+                rect.setAttribute("stroke", isPressed ? "#047857" : "#111827");
+                rect.setAttribute("stroke-width", "1");
+                rect.setAttribute("fill", isPressed ? "#059669" : (isBase ? "#2563eb" : "#1f2937"));
+                g.appendChild(rect);
+
+                if (isBase) {
+                    const roleText = document.createElementNS(SVG_NS, "text");
+                    roleText.setAttribute("x", x + blackW / 2);
+                    roleText.setAttribute("y", blackH - 8);
+                    roleText.setAttribute("text-anchor", "middle");
+                    roleText.setAttribute("font-size", "8.5");
+                    roleText.setAttribute("font-weight", "800");
+                    roleText.setAttribute("fill", "#ffffff");
+                    roleText.textContent = baseRoleByMidi[k.midi];
+                    g.appendChild(roleText);
+                }
+
+                g.addEventListener("click", () => toggleVoicingMouseKey(k.midi));
+                svg.appendChild(g);
+            });
+
+            container.innerHTML = "";
+            container.appendChild(svg);
+        }
+
+        function toggleVoicingMouseKey(midi) {
+            if (voicingTransitionLock) return;
+            if (voicingMouseNotes.has(midi)) {
+                voicingMouseNotes.delete(midi);
+            } else {
+                voicingMouseNotes.add(midi);
+                if (synth) {
+                    synth.triggerAttackRelease(Tone.Frequency(midi, "midi").toFrequency(), "4n");
+                }
+            }
+            checkVoicingUpgradeRealtime();
+        }
+
+        function updateVoicingRolePills(q, activePcs) {
+            const pillsEl = document.getElementById('vu-role-pills');
+            if (!pillsEl) return;
+
+            const isRootless = window.voicingDifficulty === 'rootless';
+            const roles = [
+                { label: isRootless ? 'R (생략가능)' : 'R (근음)', pc: q.rootPc, optional: isRootless },
+                { label: '3음', pc: q.thirdPc, optional: false },
+                { label: isRootless ? '5음 (생략가능)' : '5음', pc: q.fifthPc, optional: isRootless },
+                { label: '7음', pc: q.seventhPc, optional: false },
+                ...q.tensions.map(t => ({ label: `텐션 ${t.label}`, pc: t.pc, optional: false, isTension: true }))
+            ];
+
+            pillsEl.innerHTML = roles.map(r => {
+                const hit = activePcs.has(r.pc);
+                let cls = '';
+                if (hit) {
+                    cls = 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
+                } else if (r.optional) {
+                    cls = 'bg-white/70 text-gray-400 border-dashed border-gray-300';
+                } else if (r.isTension) {
+                    cls = 'bg-amber-50 text-amber-700 border-amber-300';
+                } else {
+                    cls = 'bg-white text-gray-600 border-gray-300';
+                }
+                return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold border transition-all ${cls}">${r.label}</span>`;
+            }).join('');
+        }
+
+        function checkVoicingUpgradeRealtime() {
+            if (appState.currentMode !== 'voicing-upgrade' || voicingTransitionLock) return;
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            const activePcs = getVoicingActivePcs();
+            renderVoicingPiano();
+            updateVoicingRolePills(q, activePcs);
+
+            const pressedLabel = document.getElementById('vu-pressed-notes');
+            if (activePcs.size === 0) {
+                pressedLabel.textContent = '-';
+            } else {
+                const names = Array.from(activePcs).map(pc => pcToReadableName(pc, q.preferFlat));
+                pressedLabel.textContent = names.join(' · ');
+            }
+
+            const feedbackBox = document.getElementById('vu-feedback-box');
+            const extraWrongPcs = Array.from(activePcs).filter(pc => !q.allowedPcs.has(pc));
+            const isRootless = window.voicingDifficulty === 'rootless';
+
+            const requiredPcs = isRootless
+                ? [q.thirdPc, q.seventhPc, ...q.tensions.map(t => t.pc)]
+                : [...q.basePcs, ...q.tensions.map(t => t.pc)];
+
+            const allRequiredPressed = requiredPcs.every(pc => activePcs.has(pc));
+
+            if (allRequiredPressed && extraWrongPcs.length === 0) {
+                voicingTransitionLock = true;
+                let msg = "정답! 완벽한 Add 텐션 보이싱입니다.";
+                if (isRootless) {
+                    const hasRoot = activePcs.has(q.rootPc);
+                    const hasFifth = activePcs.has(q.fifthPc);
+                    if (!hasRoot && !hasFifth) msg = "정답! 근음·5음을 모두 생략한 깔끔한 Rootless 보이싱입니다.";
+                    else if (!hasRoot) msg = "정답! 근음을 생략한 실전 Rootless 보이싱입니다.";
+                    else if (!hasFifth) msg = "정답! 5음을 생략한 실전 Drop-5 보이싱입니다.";
+                    else msg = "정답! 풀 텐션 보이싱으로 정확히 연주했습니다.";
+                }
+                feedbackBox.className = "rounded-xl px-3 py-2.5 text-xs font-bold text-center leading-snug bg-emerald-50 border border-emerald-400 text-emerald-700 min-h-[48px] flex items-center justify-center transition-all";
+                feedbackBox.textContent = msg;
+
+                setTimeout(() => {
+                    voicingMouseNotes.clear();
+                    rawActiveNotes.clear();
+                    currentIndex++;
+                    voicingTransitionLock = false;
+                    if (currentIndex >= currentQuestions.length) {
+                        gameLogic.endGame();
+                    } else {
+                        gameLogic.loadVoicingUpgradeQuestion();
+                    }
+                }, 900);
+            } else if (extraWrongPcs.length > 0) {
+                const wrongNames = extraWrongPcs.map(pc => pcToReadableName(pc, q.preferFlat)).join(', ');
+                feedbackBox.className = "rounded-xl px-3 py-2.5 text-xs font-semibold text-center leading-snug bg-red-50 border border-red-200 text-red-600 min-h-[48px] flex items-center justify-center transition-all";
+                feedbackBox.textContent = `구성음 외의 음이 포함되어 있습니다: ${wrongNames}`;
+            } else {
+                feedbackBox.className = "rounded-xl px-3 py-2.5 text-xs font-semibold text-center leading-snug bg-gray-50 border border-gray-200 text-gray-600 min-h-[48px] flex items-center justify-center transition-all";
+                feedbackBox.textContent = isRootless
+                    ? "가이드 톤(3음·7음)과 지정 텐션을 함께 누르세요. (1음·5음 생략 가능)"
+                    : "기본 7화음(1·3·5·7) 위에 지정 텐션 음을 모두 함께 누르세요.";
+            }
         }
 
         // --- Key Master 2 Interactive Staff Engine ---
@@ -862,7 +1572,6 @@
 
                 const nextX = key2StaffMetrics.startX + key2PlacedAccidentals.length * key2StaffMetrics.colStep;
 
-                // 현재 마우스가 가리키는 줄/칸 가이드 라인
                 const guideLine = document.createElementNS(SVG_NS, "line");
                 guideLine.setAttribute("x1", "54");
                 guideLine.setAttribute("x2", "306");
@@ -872,7 +1581,6 @@
                 guideLine.setAttribute("stroke-width", "4");
                 hoverLayer.appendChild(guideLine);
 
-                // 미리보기 조표
                 const ghost = createAccidentalSvgGroup(key2CurrentTool, nextX, slot.y, "#7c3aed", "0.55");
                 hoverLayer.appendChild(ghost);
             });
@@ -914,14 +1622,9 @@
         // --- MIDI & Keyboard Setup ---
         function updateMidiUI(status, deviceName = "") {
             const targets = [
-                {
-                    indicator: document.getElementById('midi-status-indicator'),
-                    text: document.getElementById('midi-status-text')
-                },
-                {
-                    indicator: document.getElementById('midi-status-indicator-seventh'),
-                    text: document.getElementById('midi-status-text-seventh')
-                }
+                { indicator: document.getElementById('midi-status-indicator'), text: document.getElementById('midi-status-text') },
+                { indicator: document.getElementById('midi-status-indicator-seventh'), text: document.getElementById('midi-status-text-seventh') },
+                { indicator: document.getElementById('midi-status-indicator-voicing'), text: document.getElementById('midi-status-text-voicing') }
             ];
 
             targets.forEach(({ indicator, text }) => {
@@ -967,7 +1670,9 @@
         }
 
         function isPlayModeActive() {
-            return appState.currentMode === 'triad-play' || appState.currentMode === 'seventh-play';
+            return appState.currentMode === 'triad-play' ||
+                   appState.currentMode === 'seventh-play' ||
+                   appState.currentMode === 'voicing-upgrade';
         }
 
         function onMIDIMessage(msg) {
@@ -982,13 +1687,15 @@
             rawActiveNotes.add(note);
             chordActivePcs = new Set(Array.from(rawActiveNotes).map(n => n % 12));
             if(synth) synth.triggerAttack(Tone.Frequency(note, "midi").toFrequency());
-            checkChordPlayRealtime();
+            if (appState.currentMode === 'voicing-upgrade') checkVoicingUpgradeRealtime();
+            else checkChordPlayRealtime();
         }
         function triggerChordNoteOffRobust(note) {
             rawActiveNotes.delete(note);
             chordActivePcs = new Set(Array.from(rawActiveNotes).map(n => n % 12));
             if(synth) synth.triggerRelease(Tone.Frequency(note, "midi").toFrequency());
-            checkChordPlayRealtime();
+            if (appState.currentMode === 'voicing-upgrade') checkVoicingUpgradeRealtime();
+            else checkChordPlayRealtime();
         }
 
         const pcKeyMap = {
@@ -1024,6 +1731,13 @@
 
         // --- Database Logic ---
         window.dbLogic = {
+            getLeaderboardKeyForCurrentMode: () => {
+                if (window.appState.currentMode === 'voicing-upgrade') {
+                    return window.voicingDifficulty === 'rootless' ? 'voicing-rootless' : 'voicing-add';
+                }
+                return window.appState.currentMode;
+            },
+
             getCollectionName: (mode) => {
                 const map = {
                     'key': 'leaderboard_key',
@@ -1031,7 +1745,10 @@
                     'scale': 'leaderboard_scale',
                     'interval': 'leaderboard_interval',
                     'triad-play': 'leaderboard_triad_play',
-                    'seventh-play': 'leaderboard_seventh_play'
+                    'seventh-play': 'leaderboard_seventh_play',
+                    'tension-filter': 'leaderboard_tension_filter',
+                    'voicing-add': 'leaderboard_voicing_add',
+                    'voicing-rootless': 'leaderboard_voicing_rootless'
                 };
                 return map[mode] || 'leaderboard_key';
             },
@@ -1043,7 +1760,10 @@
                     'scale': '스케일/모드 랭킹',
                     'interval': '음정 마스터 랭킹',
                     'triad-play': '3화음 연주 랭킹',
-                    'seventh-play': '7화음 연주 랭킹'
+                    'seventh-play': '7화음 연주 랭킹',
+                    'tension-filter': '가용 텐션 판별 랭킹',
+                    'voicing-add': '텐션 보이싱 (입문) 랭킹',
+                    'voicing-rootless': '텐션 보이싱 (실전) 랭킹'
                 };
                 return titles[mode] || '명예의 전당';
             },
@@ -1051,8 +1771,8 @@
             saveScore: async () => {
                 const nameInput = document.getElementById('input-nickname');
                 const playerName = nameInput.value.trim() || "익명";
-                const mode = window.appState.currentMode;
-                const colName = window.dbLogic.getCollectionName(mode);
+                const lbKey = window.dbLogic.getLeaderboardKeyForCurrentMode();
+                const colName = window.dbLogic.getCollectionName(lbKey);
                 
                 const btn = document.getElementById('btn-save-score');
                 btn.textContent = "저장 중...";
@@ -1063,7 +1783,7 @@
                         name: playerName, timeMs: finalTimeMs, date: new Date().toISOString()
                     });
                     btn.textContent = "저장 완료!";
-                    setTimeout(() => window.dbLogic.openLeaderboard(mode), 1000);
+                    setTimeout(() => window.dbLogic.openLeaderboard(lbKey), 1000);
                 } catch (e) {
                     console.error("저장 실패: ", e);
                     btn.textContent = "오류 발생";
@@ -1167,6 +1887,28 @@
                 currentIndex = 0;
                 gameLogic.setupGameUI('seventh-play');
                 gameLogic.loadChordPlayQuestion('seventh-play');
+            },
+
+            startTensionFilterGame: async () => {
+                await audioSetup();
+                appState.currentMode = 'tension-filter';
+                currentQuestions = generateTensionFilterQuestions(10);
+                currentIndex = 0;
+                tfTransitionLock = false;
+                gameLogic.setupGameUI('tension-filter');
+                gameLogic.loadTensionFilterQuestion();
+            },
+
+            startVoicingUpgradeGame: async () => {
+                await audioSetup();
+                appState.currentMode = 'voicing-upgrade';
+                currentQuestions = generateVoicingUpgradeQuestions(10);
+                currentIndex = 0;
+                voicingTransitionLock = false;
+                voicingMouseNotes.clear();
+                rawActiveNotes.clear();
+                gameLogic.setupGameUI('voicing-upgrade');
+                gameLogic.loadVoicingUpgradeQuestion();
             },
 
             setupGameUI: (mode) => {
@@ -1390,6 +2132,199 @@
                 Tone.Transport.start("+0.1");
             },
 
+            // --- 7. Load Tension Filter Question ---
+            loadTensionFilterQuestion: () => {
+                const q = currentQuestions[currentIndex];
+                tfSelectedTensions.clear();
+                tfTransitionLock = false;
+
+                document.getElementById('tension-filter-progress').textContent = `${currentIndex + 1}/${currentQuestions.length}`;
+                document.getElementById('tf-key-badge').textContent = `Key: ${q.keyName}`;
+                document.getElementById('tf-chord-name').textContent = q.chordName;
+                document.getElementById('tf-chord-tones').textContent = q.chordTones.join(' · ');
+
+                // VexFlow 4-note chord rendering
+                const container = document.getElementById("tf-notation-canvas");
+                container.innerHTML = "";
+                const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
+                renderer.resize(135, 92);
+                const context = renderer.getContext();
+                const stave = new VF.Stave(0, -6, 130);
+                stave.addClef("treble").setContext(context).draw();
+
+                const staveNote = new VF.StaveNote({ keys: q.vexKeys, duration: "w" });
+                q.vexAccs.forEach((acc, idx) => {
+                    if (acc) staveNote.addModifier(new VF.Accidental(acc), idx);
+                });
+                const voice = new VF.Voice({ num_beats: 4, beat_value: 4 });
+                voice.addTickables([staveNote]);
+                new VF.Formatter().joinVoices([voice]).format([voice], 70);
+                voice.draw(context, stave);
+
+                // Render 6 Tension Option Buttons
+                gameLogic.renderTensionFilterButtons();
+
+                const fb = document.getElementById('tf-feedback-box');
+                fb.className = "mt-2 rounded-xl px-3 py-2.5 text-xs font-semibold leading-snug min-h-[54px] flex items-center justify-center text-center transition-all bg-gray-50 border border-gray-200 text-gray-500";
+                fb.textContent = "어보이드 노트를 제외하고 사용할 수 있는 텐션을 모두 고르세요.";
+            },
+
+            renderTensionFilterButtons: (errorIds = new Set()) => {
+                const q = currentQuestions[currentIndex];
+                const grid = document.getElementById('tf-options-grid');
+                grid.innerHTML = "";
+
+                q.options.forEach(opt => {
+                    const isSelected = tfSelectedTensions.has(opt.id);
+                    const isError = errorIds.has(opt.id);
+
+                    const btn = document.createElement('button');
+                    btn.type = "button";
+                    let cls = "py-3 px-3 rounded-xl border-2 font-bold transition-all flex items-center justify-between ";
+                    if (isError) {
+                        cls += "bg-red-50 border-red-400 text-red-700 input-error";
+                    } else if (isSelected) {
+                        cls += "bg-rose-600 border-rose-600 text-white shadow-sm";
+                    } else {
+                        cls += "bg-white border-gray-200 text-gray-700 hover:border-rose-300 hover:bg-rose-50/40";
+                    }
+                    btn.className = cls;
+
+                    const noteBadgeCls = isError
+                        ? "bg-red-100 text-red-700"
+                        : (isSelected ? "bg-white/20 text-white" : "bg-gray-100 text-gray-600");
+
+                    btn.innerHTML = `
+                        <span class="text-base font-extrabold">${opt.label}</span>
+                        <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md ${noteBadgeCls}">${opt.noteName}</span>
+                    `;
+
+                    btn.addEventListener('click', () => {
+                        if (tfTransitionLock) return;
+                        if (tfSelectedTensions.has(opt.id)) {
+                            tfSelectedTensions.delete(opt.id);
+                        } else {
+                            tfSelectedTensions.add(opt.id);
+                            if (synth) {
+                                const rootMidi = q.midiNotes[0];
+                                const tensionMidi = rootMidi + 12 + opt.semitones;
+                                synth.triggerAttackRelease(Tone.Frequency(tensionMidi, "midi").toFrequency(), "8n");
+                            }
+                        }
+                        gameLogic.renderTensionFilterButtons();
+                    });
+                    grid.appendChild(btn);
+                });
+            },
+
+            playTensionFilterChord: () => {
+                if (!synth) return;
+                const q = currentQuestions[currentIndex];
+                const rootMidi = q.midiNotes[0];
+                const allMidis = [...q.midiNotes];
+                q.options.forEach(opt => {
+                    if (tfSelectedTensions.has(opt.id)) {
+                        allMidis.push(rootMidi + 12 + opt.semitones);
+                    }
+                });
+                const freqs = allMidis.map(m => Tone.Frequency(m, "midi").toFrequency());
+                synth.triggerAttackRelease(freqs, "2n", Tone.now());
+            },
+
+            checkTensionFilterAnswer: () => {
+                if (tfTransitionLock) return;
+                const q = currentQuestions[currentIndex];
+                const fb = document.getElementById('tf-feedback-box');
+
+                const selectedArr = Array.from(tfSelectedTensions);
+                const wrongAvoids = [];
+                const wrongCollisions = [];
+                const wrongNonDiatonics = [];
+
+                selectedArr.forEach(id => {
+                    const opt = q.options.find(o => o.id === id);
+                    if (!opt.isAvailable) {
+                        if (opt.avoidMeta) wrongAvoids.push(opt);
+                        else if (opt.isChordToneCollision) wrongCollisions.push(opt);
+                        else wrongNonDiatonics.push(opt);
+                    }
+                });
+
+                const missingAvailable = q.availableIds.filter(id => !tfSelectedTensions.has(id));
+
+                if (wrongAvoids.length === 0 && wrongCollisions.length === 0 && wrongNonDiatonics.length === 0 && missingAvailable.length === 0) {
+                    tfTransitionLock = true;
+                    const ansText = q.availableIds.map(id => {
+                        const o = q.options.find(x => x.id === id);
+                        return `${o.label}(${o.noteName})`;
+                    }).join(', ');
+                    fb.className = "mt-2 rounded-xl px-3 py-2.5 text-xs font-bold leading-snug min-h-[54px] flex items-center justify-center text-center transition-all bg-emerald-50 border border-emerald-400 text-emerald-700";
+                    fb.textContent = `정답! ${q.keyName}의 ${q.roman}(${q.modeName}) 가용 텐션: ${ansText}`;
+
+                    setTimeout(() => {
+                        currentIndex++;
+                        if (currentIndex >= currentQuestions.length) gameLogic.endGame();
+                        else gameLogic.loadTensionFilterQuestion();
+                    }, 1150);
+                    return;
+                }
+
+                // 오답 피드백 생성
+                const errorIds = new Set([...wrongAvoids, ...wrongCollisions, ...wrongNonDiatonics].map(o => o.id));
+                gameLogic.renderTensionFilterButtons(errorIds);
+
+                fb.className = "mt-2 rounded-xl px-3 py-2.5 text-xs font-semibold leading-snug min-h-[54px] flex items-center justify-center text-center transition-all bg-red-50 border border-red-300 text-red-700";
+
+                if (wrongAvoids.length > 0) {
+                    const first = wrongAvoids[0];
+                    const conflictNote = q.chordTones[first.avoidMeta.conflictIdx];
+                    fb.textContent = `${q.keyName}에서 ${q.chordName}은 ${q.roman}이므로 ${first.noteName}(${first.label})가 ${first.avoidMeta.conflictRole}(${conflictNote})과 반음 충돌합니다.`;
+                } else if (wrongCollisions.length > 0) {
+                    const first = wrongCollisions[0];
+                    fb.textContent = `${q.chordName}에서 ${first.noteName}(#11)은 이미 코드톤(b5)과 같은 음이므로 텐션이 아닙니다.`;
+                } else if (wrongNonDiatonics.length > 0) {
+                    const labels = wrongNonDiatonics.map(o => `${o.noteName}(${o.label})`).join(', ');
+                    fb.textContent = `${labels}은(는) ${q.keyName} 스케일에 포함되지 않는 논-다이아토닉 음입니다.`;
+                } else {
+                    fb.textContent = `선택한 텐션은 맞지만 누락된 가용 텐션이 있습니다! (${q.keyName}의 ${q.roman}: 총 ${q.availableIds.length}개)`;
+                }
+            },
+
+            // --- 8. Load Voicing Upgrade Question ---
+            loadVoicingUpgradeQuestion: () => {
+                const q = currentQuestions[currentIndex];
+                const isRootless = window.voicingDifficulty === 'rootless';
+
+                document.getElementById('voicing-upgrade-progress').textContent = `${currentIndex + 1}/${currentQuestions.length}`;
+                const badge = document.getElementById('vu-mode-badge');
+                badge.textContent = isRootless ? '실전 · Rootless' : '입문 · Add';
+                badge.className = isRootless
+                    ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800'
+                    : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700';
+
+                document.getElementById('vu-base-chord').textContent = q.baseChordName;
+                document.getElementById('vu-base-tones').textContent = `(${q.baseToneNames.join('·')})`;
+                document.getElementById('vu-target-chord').textContent = q.targetChordName;
+                document.getElementById('vu-pressed-notes').textContent = '-';
+
+                const fb = document.getElementById('vu-feedback-box');
+                fb.className = "rounded-xl px-3 py-2.5 text-xs font-semibold text-center leading-snug bg-gray-50 border border-gray-200 text-gray-600 min-h-[48px] flex items-center justify-center transition-all";
+                fb.textContent = isRootless
+                    ? "가이드 톤(3음·7음) + 지정 텐션을 연주하세요. (1음·5음 생략 가능)"
+                    : "기본 7화음(1·3·5·7) 위에 지정 텐션을 모두 추가해 연주하세요.";
+
+                voicingMouseNotes.clear();
+                renderVoicingPiano();
+                updateVoicingRolePills(q, getVoicingActivePcs());
+            },
+
+            playVoicingBaseChord: () => {
+                if (!synth) return;
+                const q = currentQuestions[currentIndex];
+                const freqs = q.baseMidis.map(m => Tone.Frequency(m, "midi").toFrequency());
+                synth.triggerAttackRelease(freqs, "2n", Tone.now());
+            },
+
             playCurrentScale: async () => {
                 if (!synth) return;
                 const q = currentQuestions[currentIndex];
@@ -1563,7 +2498,11 @@
                 else if(appState.currentMode === 'scale') subtitle = "스케일과 모드를 완벽히 이해하셨네요!";
                 else if(appState.currentMode === 'interval') subtitle = "음정에 대한 감각이 뛰어나시네요!";
                 else if(appState.currentMode === 'triad-play') subtitle = "3화음 연주 마스터가 되셨군요!";
-                else subtitle = "7화음 연주 마스터가 되셨군요!";
+                else if(appState.currentMode === 'seventh-play') subtitle = "7화음 연주 마스터가 되셨군요!";
+                else if(appState.currentMode === 'tension-filter') subtitle = "Key 맥락별 가용 텐션 판별을 정복하셨군요!";
+                else subtitle = window.voicingDifficulty === 'rootless'
+                    ? "실전 Rootless 텐션 보이싱까지 완벽하시네요!"
+                    : "텐션 보이싱 변환의 기초를 마스터하셨군요!";
                 
                 document.getElementById('result-subtitle').textContent = subtitle;
                 document.getElementById('input-nickname').value = "";
@@ -1581,9 +2520,25 @@
         document.getElementById('btn-submit-key2').addEventListener('click', gameLogic.checkKey2Answer);
         document.getElementById('btn-submit-scale').addEventListener('click', gameLogic.checkScaleAnswer);
         document.getElementById('btn-submit-interval').addEventListener('click', gameLogic.checkIntervalAnswer);
+        document.getElementById('btn-submit-tf').addEventListener('click', gameLogic.checkTensionFilterAnswer);
         
         document.getElementById('btn-play-scale').addEventListener('click', gameLogic.playCurrentScale);
         document.getElementById('btn-play-interval').addEventListener('click', gameLogic.playCurrentInterval);
+        document.getElementById('btn-play-tf-chord').addEventListener('click', gameLogic.playTensionFilterChord);
+        document.getElementById('btn-play-vu-base').addEventListener('click', gameLogic.playVoicingBaseChord);
+
+        document.getElementById('btn-tf-reset').addEventListener('click', () => {
+            if (tfTransitionLock) return;
+            tfSelectedTensions.clear();
+            gameLogic.renderTensionFilterButtons();
+        });
+
+        document.getElementById('btn-vu-clear-keys').addEventListener('click', () => {
+            if (voicingTransitionLock) return;
+            voicingMouseNotes.clear();
+            rawActiveNotes.clear();
+            checkVoicingUpgradeRealtime();
+        });
 
         document.getElementById('btn-tool-sharp').addEventListener('click', () => setKey2Tool('#'));
         document.getElementById('btn-tool-flat').addEventListener('click', () => setKey2Tool('b'));
@@ -1606,10 +2561,12 @@
             else if(appState.currentMode === 'scale') gameLogic.startScaleGame();
             else if(appState.currentMode === 'interval') gameLogic.startIntervalGame();
             else if(appState.currentMode === 'triad-play') gameLogic.startTriadPlayGame();
-            else gameLogic.startSeventhPlayGame();
+            else if(appState.currentMode === 'seventh-play') gameLogic.startSeventhPlayGame();
+            else if(appState.currentMode === 'tension-filter') gameLogic.startTensionFilterGame();
+            else gameLogic.startVoicingUpgradeGame();
         });
         document.getElementById('btn-result-leaderboard').addEventListener('click', () => {
-            dbLogic.openLeaderboard(appState.currentMode);
+            dbLogic.openLeaderboard(dbLogic.getLeaderboardKeyForCurrentMode());
         });
 
         ['input-major-key', 'input-minor-key'].forEach(id => {
