@@ -484,11 +484,11 @@
                         <i class="fa-solid fa-volume-high text-sm"></i>
                     </button>
                 </div>
-                <div class="mt-2 bg-white rounded-xl border border-rose-100 flex items-center justify-between px-3 py-1 h-24">
-                    <div id="tf-notation-canvas" class="flex justify-center"></div>
-                    <div class="text-right pr-1">
+                <div class="mt-2 bg-white rounded-xl border border-rose-100 flex items-center justify-between px-2.5 py-1 h-32">
+                    <div id="tf-notation-canvas" class="flex-1 flex items-center justify-center min-w-0"></div>
+                    <div class="text-right pl-2 pr-1 flex-shrink-0">
                         <div class="text-[11px] font-semibold text-gray-400">코드톤 (1·3·5·7)</div>
-                        <div id="tf-chord-tones" class="text-sm font-bold text-gray-700 font-mono mt-0.5">E · G · B · D</div>
+                        <div id="tf-chord-tones" class="text-xs sm:text-sm font-bold text-gray-700 font-mono mt-0.5">E · G · B · D</div>
                     </div>
                 </div>
             </div>
@@ -765,7 +765,7 @@
             const diatonicMatch = diatonicScaleNames.find(n => noteNameToPc(n) === targetPc);
             if (diatonicMatch) return { name: diatonicMatch, pc: targetPc, isDiatonic: true };
 
-            // 논-다이아토닉이면 도수 알파벳 기준 표기 (단, 겹임시표/이명동음 예외는 읽기 쉽게 보정)
+            // 논-다이아토닉이면 도수 알파벳 기준 표기
             const rootLetterIdx = LETTERS_UP.indexOf(rootName.charAt(0).toUpperCase());
             const targetLetter = LETTERS_UP[(rootLetterIdx + degreeOffset) % 7];
             let diff = targetPc - LETTER_PC[targetLetter];
@@ -909,16 +909,16 @@
 
         // --- 7. Key-Context Tension Filter Data & Generator ---
         const MAJOR_KEY_SCALES = [
-            { keyName: 'C Major',  preferFlat: false, notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'] },
-            { keyName: 'G Major',  preferFlat: false, notes: ['G', 'A', 'B', 'C', 'D', 'E', 'F#'] },
-            { keyName: 'D Major',  preferFlat: false, notes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'] },
-            { keyName: 'A Major',  preferFlat: false, notes: ['A', 'B', 'C#', 'D', 'E', 'F#', 'G#'] },
-            { keyName: 'E Major',  preferFlat: false, notes: ['E', 'F#', 'G#', 'A', 'B', 'C#', 'D#'] },
-            { keyName: 'F Major',  preferFlat: true,  notes: ['F', 'G', 'A', 'Bb', 'C', 'D', 'E'] },
-            { keyName: 'Bb Major', preferFlat: true,  notes: ['Bb', 'C', 'D', 'Eb', 'F', 'G', 'A'] },
-            { keyName: 'Eb Major', preferFlat: true,  notes: ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D'] },
-            { keyName: 'Ab Major', preferFlat: true,  notes: ['Ab', 'Bb', 'C', 'Db', 'Eb', 'F', 'G'] },
-            { keyName: 'Db Major', preferFlat: true,  notes: ['Db', 'Eb', 'F', 'Gb', 'Ab', 'Bb', 'C'] }
+            { keyName: 'C Major',  keySpec: 'C',  preferFlat: false, notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'] },
+            { keyName: 'G Major',  keySpec: 'G',  preferFlat: false, notes: ['G', 'A', 'B', 'C', 'D', 'E', 'F#'] },
+            { keyName: 'D Major',  keySpec: 'D',  preferFlat: false, notes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'] },
+            { keyName: 'A Major',  keySpec: 'A',  preferFlat: false, notes: ['A', 'B', 'C#', 'D', 'E', 'F#', 'G#'] },
+            { keyName: 'E Major',  keySpec: 'E',  preferFlat: false, notes: ['E', 'F#', 'G#', 'A', 'B', 'C#', 'D#'] },
+            { keyName: 'F Major',  keySpec: 'F',  preferFlat: true,  notes: ['F', 'G', 'A', 'Bb', 'C', 'D', 'E'] },
+            { keyName: 'Bb Major', keySpec: 'Bb', preferFlat: true,  notes: ['Bb', 'C', 'D', 'Eb', 'F', 'G', 'A'] },
+            { keyName: 'Eb Major', keySpec: 'Eb', preferFlat: true,  notes: ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D'] },
+            { keyName: 'Ab Major', keySpec: 'Ab', preferFlat: true,  notes: ['Ab', 'Bb', 'C', 'Db', 'Eb', 'F', 'G'] },
+            { keyName: 'Db Major', keySpec: 'Db', preferFlat: true,  notes: ['Db', 'Eb', 'F', 'Gb', 'Ab', 'Bb', 'C'] }
         ];
 
         const DIATONIC_DEGREE_RULES = [
@@ -992,11 +992,9 @@
                 const rootName = chordTones[0];
                 const chordName = `${rootName}${rule.suffix}`;
 
-                // VexFlow 표기 및 오디오 MIDI 계산 (A, B 근음은 3옥타브에서 시작해 보표 안에 깔끔히 배치)
                 let octave = ['A', 'B'].includes(rootName.charAt(0)) ? 3 : 4;
                 let prevLetterIdx = -1;
                 const vexKeys = [];
-                const vexAccs = [];
                 const midiNotes = [];
 
                 chordTones.forEach(tName => {
@@ -1006,10 +1004,8 @@
                     if (prevLetterIdx !== -1 && lIdx <= prevLetterIdx) octave++;
                     prevLetterIdx = lIdx;
 
-                    vexKeys.push(`${letter.toLowerCase()}${acc}/${octave}`);
-                    vexAccs.push(acc);
-                    const pc = noteNameToPc(tName);
-                    // 정확히 letter + octave 기준 MIDI 계산 (Cb 등 옥타브 경계 포함)
+                    // 조표가 오선지에 기입되므로 음높이 위치만 전달 (중복 임시표 제거)
+                    vexKeys.push(`${letter.toLowerCase()}/${octave}`);
                     let baseMidi = (octave + 1) * 12 + LETTER_PC[letter];
                     if (acc === '#') baseMidi += 1;
                     else if (acc === 'b') baseMidi -= 1;
@@ -1036,12 +1032,12 @@
 
                 return {
                     keyName: keyObj.keyName,
+                    keySpec: keyObj.keySpec,
                     chordName,
                     roman: rule.roman,
                     modeName: rule.modeName,
                     chordTones,
                     vexKeys,
-                    vexAccs,
                     midiNotes,
                     availableIds: rule.available,
                     options
@@ -2143,23 +2139,30 @@
                 document.getElementById('tf-chord-name').textContent = q.chordName;
                 document.getElementById('tf-chord-tones').textContent = q.chordTones.join(' · ');
 
-                // VexFlow 4-note chord rendering
+                // VexFlow 4-note chord rendering with Key Signature & non-clipping height
                 const container = document.getElementById("tf-notation-canvas");
                 container.innerHTML = "";
                 const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
-                renderer.resize(135, 92);
+                renderer.resize(205, 124);
                 const context = renderer.getContext();
-                const stave = new VF.Stave(0, -6, 130);
-                stave.addClef("treble").setContext(context).draw();
+                const stave = new VF.Stave(5, 0, 195);
+                stave.addClef("treble").addKeySignature(q.keySpec);
+                stave.setContext(context).draw();
 
                 const staveNote = new VF.StaveNote({ keys: q.vexKeys, duration: "w" });
-                q.vexAccs.forEach((acc, idx) => {
-                    if (acc) staveNote.addModifier(new VF.Accidental(acc), idx);
-                });
                 const voice = new VF.Voice({ num_beats: 4, beat_value: 4 });
                 voice.addTickables([staveNote]);
-                new VF.Formatter().joinVoices([voice]).format([voice], 70);
+                const availableWidth = Math.max(40, stave.getNoteEndX() - stave.getNoteStartX() - 12);
+                new VF.Formatter().joinVoices([voice]).format([voice], availableWidth);
                 voice.draw(context, stave);
+
+                const svg = container.querySelector("svg");
+                if (svg) {
+                    svg.setAttribute("viewBox", "0 0 205 124");
+                    svg.style.width = "100%";
+                    svg.style.maxWidth = "205px";
+                    svg.style.height = "124px";
+                }
 
                 // Render 6 Tension Option Buttons
                 gameLogic.renderTensionFilterButtons();
